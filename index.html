@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Vergi Portalı">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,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">
+<title>Dijital Vergi Portalı</title>
+<meta name="claude:search" content="Dijital Vergi Portalı adlı, kurgusal bir vergi dairesi mobil uygulaması taklidi. Kullanıcı kodu ve 6 haneli şifre ile giriş yapılır ya da kayıt olunur; ardından toplam borç, vadesi geçmiş/gelmemiş tutarlar, borç ödeme, e-Tebligat, sicil bilgileri, araç bilgileri, ödeme geçmişi, iletişim merkezi ve ayarlar gibi bölümleri olan bir gösterge paneli (dashboard) açılır. Çizgi (line) SVG ikonlar, yükleme/geçiş animasyonları, teal-mavi-kırmızı renk paleti ve V harfi şeklinde özgün bir logo kullanır; tamamı uydurma verilerle çalışan interaktif bir arayüz örneğidir, resmi bir kurumla bağlantısı yoktur.">
+<style>
+  :root{
+    --teal:#0e9b9b;
+    --teal-light:#2dd4d4;
+    --blue:#1565c0;
+    --blue-dark:#0d3b6e;
+    --red:#e21b1b;
+    --bg:#f2f4f6;
+    --card:#ffffff;
+    --text:#1a2430;
+    --muted:#6b7684;
+    --border:#e4e8ec;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;
+    background:#dfe3e7;
+    color:var(--text);
+    display:flex;
+    justify-content:center;
+    min-height:100vh;
+    -webkit-tap-highlight-color:transparent;
+  }
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  svg.icon{width:1em;height:1em;flex-shrink:0;}
+
+  #phone{
+    width:420px;
+    max-width:100vw;
+    min-height:100vh;
+    background:var(--bg);
+    position:relative;
+    overflow:hidden;
+    box-shadow:0 0 40px rgba(0,0,0,.25);
+  }
+
+  /* ---------- TOP LOADING BAR ---------- */
+  #loadbar{position:absolute;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--teal),var(--blue));z-index:200;opacity:0;transition:opacity .15s;}
+  #loadbar.active{opacity:1;animation:loadbar-run .5s ease forwards;}
+  @keyframes loadbar-run{0%{width:0%;}60%{width:75%;}100%{width:100%;}}
+
+  /* ---------- SPINNER ---------- */
+  .spinner{
+    width:1.1em;height:1.1em;border-radius:50%;
+    border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;
+    animation:spin .7s linear infinite;flex-shrink:0;
+  }
+  .spinner.dark{border:2.5px solid rgba(13,59,110,.2);border-top-color:var(--blue-dark);}
+  @keyframes spin{to{transform:rotate(360deg);}}
+
+  .screen{
+    position:absolute;
+    inset:0;
+    display:none;
+    flex-direction:column;
+    min-height:100vh;
+    background:var(--bg);
+  }
+  .screen.active{display:flex;animation:fadeIn .3s cubic-bezier(.25,.8,.3,1);}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+  .content.loading > *{opacity:0;}
+  .content.loaded > *{animation:contentIn .35s ease both;}
+  .content.loaded > *:nth-child(1){animation-delay:.02s;}
+  .content.loaded > *:nth-child(2){animation-delay:.07s;}
+  .content.loaded > *:nth-child(3){animation-delay:.12s;}
+  .content.loaded > *:nth-child(4){animation-delay:.17s;}
+  @keyframes contentIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+  /* ---------- LOGO ---------- */
+  .logo-mark{display:block;}
+  .brand-text{font-weight:800;letter-spacing:.5px;line-height:1.1;text-align:left;}
+  .brand-text b{display:block;color:var(--blue-dark);font-size:17px;}
+  .brand-text span{display:block;color:var(--red);font-size:13px;font-weight:700;}
+
+  /* ---------- LOGIN / FORM SCREENS ---------- */
+  .formscreen{
+    align-items:center;
+    padding:calc(48px + env(safe-area-inset-top)) 28px 28px;
+  }
+  .login-top{width:100%;display:flex;flex-direction:column;align-items:center;margin-bottom:30px;animation:popIn .5s cubic-bezier(.2,.9,.3,1.2);}
+  @keyframes popIn{from{opacity:0;transform:scale(.85) translateY(-8px);}to{opacity:1;transform:scale(1) translateY(0);}}
+  .login-top .logo-mark{width:92px;height:92px;margin-bottom:10px;}
+  .login-top.small .logo-mark{width:58px;height:58px;}
+  .login-top .brand-text{text-align:center;}
+  .login-top .brand-text b{font-size:20px;}
+  .login-top .brand-text span{font-size:14px;}
+  .login-top.small .brand-text b{font-size:15px;}
+  .login-top.small .brand-text span{font-size:11px;}
+
+  .form-title{font-size:17px;font-weight:700;margin-bottom:18px;text-align:center;color:var(--text);}
+
+  .field{width:100%;margin-bottom:18px;}
+  .field label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px;}
+  .input-wrap{
+    display:flex;align-items:center;gap:8px;
+    border-bottom:1.5px solid var(--border);
+    padding-bottom:8px;
+    transition:border-color .2s;
+  }
+  .input-wrap:focus-within{border-color:var(--teal);}
+  .input-wrap input, .input-wrap select{
+    flex:1;border:none;background:transparent;outline:none;
+    font-size:15px;color:var(--text);padding:4px 0;font-family:inherit;
+  }
+  .input-wrap select{cursor:pointer;}
+  .input-wrap button.eye{
+    border:none;background:none;color:var(--muted);cursor:pointer;
+    padding:4px;line-height:1;font-size:18px;display:flex;
+  }
+  .remember{width:100%;display:flex;align-items:center;gap:8px;margin:4px 0 26px;font-size:14px;color:var(--text);}
+  .remember input{width:18px;height:18px;accent-color:var(--teal);}
+
+  .btn-primary{
+    width:100%;padding:15px;border:none;border-radius:10px;
+    background:var(--blue-dark);color:#fff;font-size:16px;font-weight:600;
+    cursor:pointer;transition:background .15s,transform .1s;
+    display:flex;align-items:center;justify-content:center;gap:10px;
+  }
+  .btn-primary:active{transform:scale(.98);}
+  .btn-primary:disabled{background:#4a6a90;cursor:default;}
+  .btn-primary.shake{animation:shake .4s;}
+  @keyframes shake{0%,100%{transform:translateX(0);}20%{transform:translateX(-8px);}40%{transform:translateX(8px);}60%{transform:translateX(-5px);}80%{transform:translateX(5px);}}
+
+  .err-msg{
+    width:100%;background:#fdeaea;color:var(--red);border:1px solid #f3c2c2;
+    border-radius:8px;padding:10px 12px;font-size:13px;margin-bottom:16px;display:none;
+    align-items:center;gap:8px;
+  }
+  .err-msg.show{display:flex;animation:fadeIn .25s ease;}
+
+  .signup{margin-top:auto;padding-top:34px;text-align:center;font-size:14px;color:var(--muted);}
+  .signup a{color:var(--blue);font-weight:600;text-decoration:none;cursor:pointer;}
+
+  .fineprint{margin-top:18px;text-align:center;font-size:10.5px;color:#9aa3ac;line-height:1.5;}
+
+  /* ---------- APP SHELL ---------- */
+  .topbar{
+    background:var(--blue-dark);
+    color:#fff;
+    padding:calc(14px + env(safe-area-inset-top)) 16px 14px;
+    display:flex;align-items:center;gap:12px;
+  }
+  .topbar .avatar{
+    width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.15);
+    display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;
+    cursor:pointer;transition:background .15s;
+  }
+  .topbar .avatar:active{background:rgba(255,255,255,.3);}
+  .topbar .who{flex:1;min-width:0;}
+  .topbar .who .name{font-size:11.5px;font-weight:700;line-height:1.3;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+  .topbar .who .num{font-size:11px;opacity:.75;margin-top:2px;}
+  .topbar .bell{font-size:19px;cursor:pointer;position:relative;flex-shrink:0;}
+  .topbar .bell .dot{position:absolute;top:-2px;right:-2px;width:8px;height:8px;background:var(--red);border-radius:50%;animation:pulse 1.6s ease infinite;}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(226,27,27,.5);}50%{box-shadow:0 0 0 4px rgba(226,27,27,0);}}
+  .back-row{display:flex;align-items:center;gap:10px;}
+  .back-btn{background:none;border:none;color:#fff;cursor:pointer;padding:4px;display:flex;font-size:20px;}
+  .topbar h2{font-size:15px;font-weight:700;}
+
+  .content{flex:1;overflow-y:auto;padding:16px 16px 90px;}
+
+  /* ---------- DEBT CARD ---------- */
+  .debt-card{
+    background:var(--card);border-radius:14px;padding:18px;
+    box-shadow:0 1px 4px rgba(0,0,0,.06);margin-bottom:18px;
+  }
+  .debt-card .row1{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;}
+  .debt-card .row1 .label{font-size:14px;color:var(--muted);}
+  .debt-card .row1 .actions{display:flex;gap:14px;font-size:11.5px;color:var(--blue);}
+  .debt-card .row1 .actions span{cursor:pointer;display:flex;align-items:center;gap:4px;}
+  .debt-card .row1 .actions .spinning svg{animation:spin .7s linear infinite;}
+  .debt-card .amount{font-size:30px;font-weight:800;color:var(--text);margin-bottom:14px;transition:filter .2s;}
+  .debt-card .amount.hidden{filter:blur(8px);}
+  .debt-sub{display:flex;gap:12px;margin-bottom:12px;}
+  .debt-sub .box{flex:1;background:var(--bg);border-radius:10px;padding:10px 12px;}
+  .debt-sub .box .t{font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:5px;margin-bottom:4px;}
+  .debt-sub .box .v{font-size:15px;font-weight:700;}
+  .debt-sub .box.late .v{color:var(--red);}
+  .updated{font-size:11px;color:var(--muted);}
+
+  /* ---------- GRID ---------- */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px;}
+  .tile{
+    background:var(--card);border-radius:14px;padding:16px 8px;text-align:center;
+    box-shadow:0 1px 4px rgba(0,0,0,.06);cursor:pointer;transition:transform .12s,box-shadow .12s;
+  }
+  .tile:active{transform:scale(.94);box-shadow:0 1px 2px rgba(0,0,0,.08);}
+  .tile .ic{
+    width:40px;height:40px;border-radius:10px;background:#e7f3f3;color:var(--teal);
+    display:flex;align-items:center;justify-content:center;margin:0 auto 8px;font-size:19px;
+  }
+  .tile .lbl{font-size:12px;font-weight:600;line-height:1.3;color:var(--text);}
+
+  .promo{
+    background:linear-gradient(120deg,var(--teal) 0%,var(--blue) 100%);
+    border-radius:14px;padding:16px;color:#fff;display:flex;align-items:center;gap:12px;
+    margin-bottom:18px;
+  }
+  .promo .pt{font-size:11px;opacity:.85;margin-bottom:3px;}
+  .promo .pb{font-size:13.5px;font-weight:700;line-height:1.3;}
+  .promo .logo-mark{width:34px;height:34px;flex-shrink:0;}
+
+  /* ---------- BOTTOM NAV ---------- */
+  .bottomnav{
+    position:absolute;left:0;right:0;bottom:0;
+    background:#fff;border-top:1px solid var(--border);
+    display:flex;padding:8px 0 max(8px,env(safe-area-inset-bottom));
+  }
+  .bottomnav .nitem{flex:1;text-align:center;font-size:11px;color:var(--muted);cursor:pointer;transition:color .15s;}
+  .bottomnav .nitem .ic{display:flex;justify-content:center;margin-bottom:3px;font-size:19px;}
+  .bottomnav .nitem.active{color:var(--blue-dark);font-weight:700;}
+
+  /* ---------- GENERIC SUBPAGE ---------- */
+  .info-card{background:var(--card);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,.06);}
+  .info-card h3{font-size:13.5px;color:var(--muted);margin-bottom:12px;font-weight:700;text-transform:uppercase;letter-spacing:.3px;}
+  .info-line{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);font-size:13.5px;}
+  .info-line:last-child{border-bottom:none;}
+  .info-line .k{color:var(--muted);flex-shrink:0;}
+  .info-line .v{font-weight:600;text-align:right;}
+
+  .list-item{
+    background:var(--card);border-radius:12px;padding:13px 14px;margin-bottom:10px;
+    display:flex;justify-content:space-between;align-items:center;box-shadow:0 1px 4px rgba(0,0,0,.05);
+  }
+  .list-item .li-t{font-size:13.5px;font-weight:600;margin-bottom:3px;}
+  .list-item .li-s{font-size:11.5px;color:var(--muted);}
+  .list-item .li-r{text-align:right;}
+  .badge{font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:20px;display:inline-block;}
+  .badge.red{background:#fdeaea;color:var(--red);}
+  .badge.green{background:#e8f6ee;color:#1a9a53;}
+  .badge.blue{background:#e7eefb;color:var(--blue);}
+
+  .empty-box{
+    text-align:center;color:var(--muted);font-size:13px;padding:40px 10px;
+  }
+  .empty-box .bigic{display:flex;justify-content:center;margin-bottom:10px;font-size:34px;color:#c3cad1;}
+
+  .doc-btn{
+    width:100%;padding:13px;border-radius:10px;border:1.5px solid var(--blue);
+    background:#fff;color:var(--blue);font-weight:600;font-size:13.5px;margin-top:8px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;gap:8px;transition:background .15s;
+  }
+  .doc-btn:active{background:#eef4fb;}
+
+  /* ---------- SETTINGS LIST ---------- */
+  .settings-item{
+    background:var(--card);border-radius:12px;padding:14px;margin-bottom:10px;
+    display:flex;align-items:center;gap:13px;box-shadow:0 1px 4px rgba(0,0,0,.05);
+    cursor:pointer;transition:transform .1s;
+  }
+  .settings-item:active{transform:scale(.98);}
+  .settings-item .sic{
+    width:36px;height:36px;border-radius:9px;background:#e7f3f3;color:var(--teal);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:17px;
+  }
+  .settings-item .stxt{flex:1;}
+  .settings-item .st{font-size:13.5px;font-weight:600;}
+  .settings-item .ss{font-size:11px;color:var(--muted);margin-top:2px;}
+  .settings-item .chev{color:#c3cad1;font-size:16px;flex-shrink:0;}
+
+  /* ---------- CONTACT ---------- */
+  .contact-hero{
+    background:linear-gradient(120deg,var(--blue-dark),var(--blue));
+    border-radius:14px;padding:22px;color:#fff;text-align:center;margin-bottom:16px;
+  }
+  .contact-hero .num{font-size:34px;font-weight:800;letter-spacing:1px;margin:6px 0 4px;}
+  .contact-hero .sub{font-size:12px;opacity:.85;}
+  .contact-call{
+    display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--blue-dark);
+    padding:10px 20px;border-radius:30px;font-weight:700;font-size:13.5px;margin-top:14px;
+    text-decoration:none;cursor:pointer;
+  }
+
+  .toast{
+    position:absolute;left:50%;bottom:90px;transform:translateX(-50%) translateY(10px);
+    background:#1a2430;color:#fff;padding:10px 18px;border-radius:30px;font-size:12.5px;
+    opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:50;white-space:nowrap;
+    display:flex;align-items:center;gap:8px;max-width:88%;text-align:left;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+  /* ---------- SCREEN LOADING OVERLAY ---------- */
+  .screen-loader{
+    position:absolute;inset:0;background:var(--bg);z-index:30;
+    display:flex;align-items:center;justify-content:center;
+    opacity:0;pointer-events:none;transition:opacity .15s;
+  }
+  .screen-loader.show{opacity:1;pointer-events:auto;}
+</style>
+</head>
+<body>
+<div id="phone">
+  <div id="loadbar"></div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ============ LOGIN SCREEN ============ -->
+  <div class="screen active" id="screen-login">
+    <div class="formscreen" style="flex:1;display:flex;flex-direction:column;overflow-y:auto;">
+      <div class="login-top">
+        <svg class="logo-mark" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="gradV1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#1565c0"/>
+              <stop offset="1" stop-color="#2dd4d4"/>
+            </linearGradient>
+            <linearGradient id="gradV2" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0" stop-color="#0e9b9b"/>
+              <stop offset="1" stop-color="#2dd4d4"/>
+            </linearGradient>
+          </defs>
+          <path d="M20 60 L70 60 L100 150 L80 150 Z" fill="url(#gradV1)"/>
+          <path d="M85 25 C115 20 140 45 135 75 C132 95 118 108 100 150 L80 150 C95 115 112 95 112 72 C112 50 100 35 78 32 Z" fill="url(#gradV2)"/>
+          <ellipse cx="160" cy="55" rx="22" ry="17" fill="#e21b1b" transform="rotate(-25 160 55)"/>
+          <path d="M135 90 L178 90 L148 150 L120 150 Z" fill="#e21b1b"/>
+        </svg>
+        <div class="brand-text">
+          <b>DİJİTAL</b>
+          <b>VERGİ</b>
+          <span>PORTALI</span>
+        </div>
+      </div>
+
+      <div class="err-msg" id="loginErr"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="13"/><circle cx="12" cy="16.3" r="1" fill="currentColor" stroke="none"/></svg><span>Kullanıcı kodu veya şifre hatalı. Lütfen tekrar deneyiniz.</span></div>
+
+      <div class="field">
+        <label>T.C. / Vergi Kimlik Numarası / Kullanıcı Kodu</label>
+        <div class="input-wrap">
+          <input type="text" id="userCode" inputmode="numeric" placeholder="">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>6 haneli şifrenizi giriniz</label>
+        <div class="input-wrap">
+          <input type="password" id="userPass" inputmode="numeric" maxlength="6">
+          <button class="eye" id="toggleEye" type="button"></button>
+        </div>
+      </div>
+
+      <label class="remember">
+        <input type="checkbox" id="rememberMe"> Beni Hatırla
+      </label>
+
+      <button class="btn-primary" id="loginBtn"><span id="loginBtnLabel">Giriş Yap</span></button>
+
+      <div class="signup">Hesabın yok mu? <a onclick="goScreen('kayit')">Kayıt Ol</a></div>
+      <div class="fineprint">Dijital Vergi Portalı bağımsız, kurgusal bir arayüz örneğidir;<br>herhangi bir resmi kurumla bağlantısı yoktur.</div>
+    </div>
+  </div>
+
+  <!-- ============ KAYIT OL ============ -->
+  <div class="screen" id="screen-kayit">
+    <div class="formscreen" style="flex:1;display:flex;flex-direction:column;overflow-y:auto;">
+      <div class="login-top small">
+        <svg class="logo-mark" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 60 L70 60 L100 150 L80 150 Z" fill="#1565c0"/>
+          <path d="M85 25 C115 20 140 45 135 75 C132 95 118 108 100 150 L80 150 C95 115 112 95 112 72 C112 50 100 35 78 32 Z" fill="#0e9b9b"/>
+          <ellipse cx="160" cy="55" rx="22" ry="17" fill="#e21b1b" transform="rotate(-25 160 55)"/>
+          <path d="M135 90 L178 90 L148 150 L120 150 Z" fill="#e21b1b"/>
+        </svg>
+        <div class="brand-text">
+          <b>DİJİTAL VERGİ PORTALI</b>
+        </div>
+      </div>
+      <div class="form-title">Yeni Hesap Oluştur</div>
+
+      <div class="err-msg" id="kayitErr"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="13"/><circle cx="12" cy="16.3" r="1" fill="currentColor" stroke="none"/></svg><span id="kayitErrTxt">Lütfen tüm alanları eksiksiz doldurun.</span></div>
+
+      <div class="field">
+        <label>T.C. / Vergi Kimlik Numarası</label>
+        <div class="input-wrap"><input type="text" id="regTckn" inputmode="numeric" maxlength="11"></div>
+      </div>
+      <div class="field">
+        <label>Şirket / Mükellef Unvanı</label>
+        <div class="input-wrap"><input type="text" id="regUnvan"></div>
+      </div>
+      <div class="field">
+        <label>Şirket Türü</label>
+        <div class="input-wrap">
+          <select id="regSirketTuru">
+            <option value="">Seçiniz</option>
+            <option>Anonim Şirket (A.Ş.)</option>
+            <option>Limited Şirket (Ltd. Şti.)</option>
+            <option>Şahıs Şirketi</option>
+            <option>Serbest Meslek Erbabı</option>
+            <option>Diğer</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label>Mükellefiyet Türü</label>
+        <div class="input-wrap">
+          <select id="regMukellefiyet">
+            <option value="">Seçiniz</option>
+            <option>Kurumlar Vergisi</option>
+            <option>Gelir Vergisi</option>
+            <option>Basit Usul</option>
+            <option>KDV Mükellefi</option>
+            <option>Diğer</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label>Telefon Numarası</label>
+        <div class="input-wrap"><input type="tel" id="regTel" placeholder="05XX XXX XX XX"></div>
+      </div>
+      <div class="field">
+        <label>6 haneli şifre belirleyin</label>
+        <div class="input-wrap">
+          <input type="password" id="regPass1" inputmode="numeric" maxlength="6">
+          <button class="eye" id="toggleEyeReg1" type="button"></button>
+        </div>
+      </div>
+      <div class="field">
+        <label>Şifre (Tekrar)</label>
+        <div class="input-wrap">
+          <input type="password" id="regPass2" inputmode="numeric" maxlength="6">
+          <button class="eye" id="toggleEyeReg2" type="button"></button>
+        </div>
+      </div>
+
+      <button class="btn-primary" id="kayitBtn"><span id="kayitBtnLabel">Kayıt Ol</span></button>
+
+      <div class="signup">Zaten hesabın var mı? <a onclick="goScreen('login')">Giriş Yap</a></div>
+      <div class="fineprint">Girilen bilgiler yalnızca bu arayüz örneğinde, tarayıcınızda tutulur;<br>herhangi bir resmi kuruma iletilmez.</div>
+    </div>
+  </div>
+
+  <!-- ============ DASHBOARD ============ -->
+  <div class="screen" id="screen-home">
+    <div class="topbar">
+      <div class="avatar" onclick="goScreen('sicil')" id="ic-user-slot"></div>
+      <div class="who">
+        <div class="name" id="homeCompanyName">YANMUHASEBE BİLGİ İŞLETİM ŞİRKETİ SANAYİ VE ANONİM ŞİRKETİ</div>
+        <div class="num">1594786320</div>
+      </div>
+      <div class="bell" onclick="showToast('Yeni bildiriminiz bulunmuyor.')" id="ic-bell-slot"></div>
+    </div>
+
+    <div class="content" id="content-home">
+      <div class="debt-card">
+        <div class="row1">
+          <div class="label">Toplam Borç</div>
+          <div class="actions">
+            <span id="refreshBtn" onclick="refreshDebt()"><span id="refreshIcSlot"></span> Yenile</span>
+            <span onclick="toggleDebt()"><span id="eyeIcSlot"></span> <span id="hideLbl">Gizle</span></span>
+          </div>
+        </div>
+        <div class="amount" id="debtAmount">10.437,65 TL</div>
+        <div class="debt-sub">
+          <div class="box late">
+            <div class="t" id="lateIcSlot">Vadesi Geçmiş</div>
+            <div class="v">553,10 TL</div>
+          </div>
+          <div class="box">
+            <div class="t" id="pendingIcSlot">Vadesi Gelmemiş</div>
+            <div class="v">9.884,55 TL</div>
+          </div>
+        </div>
+        <div class="updated">Son güncelleme zamanı: 23/12/2026 00:05:11</div>
+      </div>
+
+      <div class="grid">
+        <div class="tile" onclick="goScreen('odeme')"><div class="ic" data-ic="card"></div><div class="lbl">Borç Ödeme</div></div>
+        <div class="tile" onclick="goScreen('tebligat')"><div class="ic" data-ic="mail"></div><div class="lbl">e-Tebligat</div></div>
+        <div class="tile" onclick="goScreen('sicil')"><div class="ic" data-ic="user"></div><div class="lbl">Sicil Bilgilerim</div></div>
+        <div class="tile" onclick="goScreen('odemelerim')"><div class="ic" data-ic="receipt"></div><div class="lbl">Ödemelerim ve Alındılarım</div></div>
+        <div class="tile" onclick="goScreen('yazi')"><div class="ic" data-ic="doc"></div><div class="lbl">Mükellefiyet / Borç Durum Yazısı</div></div>
+        <div class="tile" onclick="goScreen('arac')"><div class="ic" data-ic="car"></div><div class="lbl">Araç Bilgilerim</div></div>
+      </div>
+
+      <div class="promo">
+        <svg class="logo-mark" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 60 L70 60 L100 150 L80 150 Z" fill="#fff" opacity=".9"/>
+          <path d="M85 25 C115 20 140 45 135 75 C132 95 118 108 100 150 L80 150 C95 115 112 95 112 72 C112 50 100 35 78 32 Z" fill="#fff" opacity=".6"/>
+        </svg>
+        <div>
+          <div class="pt">Sizin için yenilendik</div>
+          <div class="pb">Dijital Vergi Portalı ile işlemlerinizi kolay ve hızlı şekilde gerçekleştirin.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottomnav">
+      <div class="nitem active" onclick="goScreen('home')"><span class="ic" data-ic="home"></span>Ana Sayfa</div>
+      <div class="nitem" onclick="goScreen('hizmetler')"><span class="ic" data-ic="grid"></span>Hizmetler</div>
+    </div>
+    <div class="screen-loader" id="loader-home"><div class="spinner dark"></div></div>
+  </div>
+
+  <!-- ============ SICIL BILGILERIM ============ -->
+  <div class="screen" id="screen-sicil">
+    <div class="topbar back-row">
+      <button class="back-btn" onclick="goScreen('home')" data-ic="back"></button>
+      <h2>Sicil Bilgilerim</h2>
+    </div>
+    <div class="content" id="content-sicil">
+      <div class="info-card">
+        <h3>Mükellef Bilgileri</h3>
+        <div class="info-line"><span class="k">Unvan</span><span class="v">YANMUHASEBE BİLGİ İŞLETİM ŞİRKETİ SANAYİ VE ANONİM ŞİRKETİ</span></div>
+        <div class="info-line"><span class="k">Vergi Kimlik No</span><span class="v">1594786320</span></div>
+        <div class="info-line"><span class="k">Mükellefiyet Türü</span><span class="v">Kurumlar Vergisi</span></div>
+        <div class="info-line"><span class="k">Durum</span><span class="v"><span class="badge green">Aktif</span></span></div>
+      </div>
+      <div class="info-card">
+        <h3>Yasal Temsilci</h3>
+        <div class="info-line"><span class="k">Ad Soyad</span><span class="v">YUNUS EMRE ÇAKMAK</span></div>
+        <div class="info-line"><span class="k">T.C. Kimlik No</span><span class="v">37438615184</span></div>
+        <div class="info-line"><span class="k">Telefon</span><span class="v">0 (505) 963 9913</span></div>
+      </div>
+    </div>
+    <div class="bottomnav">
+      <div class="nitem" onclick="goScreen('home')"><span class="ic" data-ic="home"></span>Ana Sayfa</div>
+      <div class="nitem" onclick="goScreen('hizmetler')"><span class="ic" data-ic="grid"></span>Hizmetler</div>
+    </div>
+    <div class="screen-loader" id="loader-sicil"><div class="spinner dark"></div></div>
+  </div>
+
+  <!-- ============ BORÇ ÖDEME ============ -->
+  <div class="screen" id="screen-odeme">
+    <div class="topbar back-row">
+      <button class="back-btn" onclick="goScreen('home')" data-ic="back"></button>
+      <h2>Borç Ödeme</h2>
+    </div>
+    <div class="content" id="content-odeme">
+      <div class="list-item">
+        <div><div class="li-t">KDV - Kasım 2026</div><div class="li-s">Son ödeme: 26.12.2026</div></div>
+        <div class="li-r"><div style="font-weight:700;">553,10 TL</div><span class="badge red">Vadesi Geçmiş</span></div>
+      </div>
+      <div class="list-item">
+        <div><div class="li-t">Gelir Vergisi Stopajı</div><div class="li-s">Son ödeme: 10.01.2027</div></div>
+        <div class="li-r"><div style="font-weight:700;">4.250,00 TL</div><span class="badge blue">Bekliyor</span></div>
+      </div>
+      <div class="list-item">
+        <div><div class="li-t">Damga Vergisi</div><div class="li-s">Son ödeme: 20.01.2027</div></div>
+        <div class="li-r"><div style="font-weight:700;">5.634,55 TL</div><span class="badge blue">Bekliyor</span></div>
+      </div>
+      <button class="doc-btn" id="payBtn" onclick="doPay()"><span id="payBtnLabel">Seçili Borçları Öde</span></button>
+    </div>
+    <div class="bottomnav">
+      <div class="nitem" onclick="goScreen('home')"><span class="ic" data-ic="home"></span>Ana Sayfa</div>
+      <div class="nitem" onclick="goScreen('hizmetler')"><span class="ic" data-ic="grid"></span>Hizmetler</div>
+    </div>
+    <div class="screen-loader" id="loader-odeme"><div class="spinner dark"></div></div>
+  </div>
+
+  <!-- ============ E-TEBLIGAT ============ -->
+  <div class="screen" id="screen-tebligat">
+    <div class="topbar back-row">
+      <button class="back-btn" onclick="goScreen('home')" data-ic="back"></button>
+      <h2>e-Tebligat</h2>
+    </div>
+    <div class="content" id="content-tebligat">
+      <div class="list-item">
+        <div><div class="li-t">Vergi/Ceza İhbarnamesi</div><div class="li-s">15.12.2026 tarihinde iletildi</div></div>
+        <div class="li-r"><span class="badge blue">Okunmadı</span></div>
+      </div>
+      <div class="list-item">
+        <div><div class="li-t">Ödeme Hatırlatma Bildirimi</div><div class="li-s">02.12.2026 tarihinde iletildi</div></div>
+        <div class="li-r"><span class="badge green">Okundu</span></div>
+      </div>
+      <div class="list-item">
+        <div><div class="li-t">Beyanname Onay Bildirimi</div><div class="li-s">18.11.2026 tarihinde iletildi</div></div>
+        <div class="li-r"><span class="badge green">Okundu</span></div>
+      </div>
+    </div>
+    <div class="bottomnav">
+      <div class="nitem" onclick="goScreen('home')"><span class="ic" data-ic="home"></span>Ana Sayfa</div>
+      <div class="nitem" onclick="goScreen('hizmetler')"><span class="ic" data-ic="grid"></span>Hizmetler</div>
+    </div>
+    <div class="screen-loader" id="loader-tebligat"><div class="spinner dark"></div></div>
+  </div>
+
+  <!-- ============ ÖDEMELERIM VE ALINDILARIM ============ -->
+  <div class="screen" id="screen-odemelerim">
+    <div class="topbar back-row">
+      <button class="back-btn" onclick="goScreen('home')" data-ic="back"></button>
+      <h2>Ödemelerim ve Alındılarım</h2>
+    </div>
+    <div class="content" id="content-odemelerim">
+      <div class="list-item">
+        <div><div class="li-t">KDV - Ekim 2026</div><div class="li-s">Ödeme tarihi: 25.11.2026</div></div>
+        <div class="li-r"><div style="font-weight:700;">3.120,00 TL</div><span class="badge green">Ödendi</span></div>
+      </div>
+      <div class="list-item">
+        <div><div class="li-t">Gelir Vergisi Stopajı - Ekim</div><div class="li-s">Ödeme tarihi: 10.11.2026</div></div>
+        <div class="li-r"><div style="font-weight:700;">2.980,00 TL</div><span class="badge green">Ödendi</span></div>
+      </div>
+      <div class="list-item">
+        <div><div class="li-t">Damga Vergisi - Eylül</div><div class="li-s">Ödeme tarihi: 18.10.2026</div></div>
+        <div class="li-r"><div style="font-weight:700;">1.455,20 TL</div><span class="badge green">Ödendi</span></div>
+      </div>
+    </div>
+    <div class="bottomnav">
+      <div class="nitem" onclick="goScreen('home')"><span class="ic" data-ic="home"></span>Ana Sayfa</div>
+      <div class="nitem" onclick="goScreen('hizmetler')"><span class="ic" data-ic="grid"></span>Hizmetler</div>
+    </div>
+    <div class="screen-loader" id="loader-odemelerim"><div class="spinner dark"></div></div>
+  </div>
+
+  <!-- ============ MÜKELLEFİYET / BORÇ DURUM YAZISI ============ -->
+  <div class="screen" id="screen-yazi">
+    <div class="topbar back-row">
+      <button class="back-btn" onclick="goScreen('home')" data-ic="back"></button>
+      <h2>Mükellefiyet / Borç Durum Yazısı</h2>
+    </div>
+    <div class="content" id="content-yazi">
+      <div class="info-card">
+        <h3>Belge Oluştur</h3>
+        <div class="info-line"><span class="k">Mükellef</span><span class="v">YANMUHASEBE BİLGİ İŞLETİM ŞTİ.</span></div>
+        <div class="info-line"><span class="k">Vergi No</span><span class="v">1594786320</span></div>
+        <div class="info-line"><span class="k">Talep Tarihi</span><span class="v">23.12.2026</span></div>
+        <button class="doc-btn" onclick="genDoc(this,'Mükellefiyet Yazısı')"><span data-ic="doc"></span><span class="lbl-txt">Mükellefiyet Yazısı Oluştur</span></button>
+        <button class="doc-btn" onclick="genDoc(this,'Borç Durum Yazısı')"><span data-ic="doc"></span><span class="lbl-txt">Borç Durum Yazısı Oluştur</span></button>
+      </div>
+    </div>
+    <div class="bottomnav">
+      <div class="nitem" onclick="goScreen('home')"><span class="ic" data-ic="home"></span>Ana Sayfa</div>
+      <div class="nitem" onclick="goScreen('hizmetler')"><span class="ic" data-ic="grid"></span>Hizmetler</div>
+    </div>
+    <div class="screen-loader" id="loader-yazi"><div class="spinner dark"></div></div>
+  </div>
+
+  <!-- ============ ARAÇ BİLGİLERİM ============ -->
+  <div class="screen" id="screen-arac">
+    <div class="topbar back-row">
+      <button class="back-btn" onclick="goScreen('home')" data-ic="back"></button>
+      <h2>Araç Bilgilerim</h2>
+    </div>
+    <div class="content" id="content-arac">
+      <div class="empty-box">
+        <span class="bigic" data-ic="car"></span>
+        Üzerinize kayıtlı taşıt bulunmamaktadır.
+      </div>
+    </div>
+    <div class="bottomnav">
+      <div class="nitem" onclick="goScreen('home')"><span class="ic" data-ic="home"></span>Ana Sayfa</div>
+      <div class="nitem" onclick="goScreen('hizmetler')"><span class="ic" data-ic="grid"></span>Hizmetler</div>
+    </div>
+    <div class="screen-loader" id="loader-arac"><div class="spinner dark"></div></div>
+  </div>
+
+  <!-- ============ İLETİŞİM MERKEZİ ============ -->
+  <div class="screen" id="screen-iletisim">
+    <div class="topbar back-row">
+      <button class="back-btn" onclick="goScreen('hizmetler')" data-ic="back"></button>
+      <h2>İletişim Merkezi</h2>
+    </div>
+    <div class="content" id="content-iletisim">
+      <div class="contact-hero">
+        <div class="sub">VERGİ İLETİŞİM MERKEZİ</div>
+        <div class="num">189 VİMER</div>
+        <div class="sub">Vergi ile ilgili her türlü sorunuz için 7/24 arayabilirsiniz</div>
+        <a class="contact-call" href="tel:189"><span data-ic="phone"></span> Hemen Ara</a>
+      </div>
+      <div class="info-card">
+        <h3>Diğer İletişim Kanalları</h3>
+        <div class="info-line"><span class="k">E-posta</span><span class="v">iletisim@dijitalvergiportali.ornek</span></div>
+        <div class="info-line"><span class="k">Çalışma Saatleri</span><span class="v">7/24</span></div>
+        <div class="info-line"><span class="k">Canlı Destek</span><span class="v">Uygulama içi sohbet</span></div>
+      </div>
+    </div>
+    <div class="bottomnav">
+      <div class="nitem" onclick="goScreen('home')"><span class="ic" data-ic="home"></span>Ana Sayfa</div>
+      <div class="nitem" onclick="goScreen('hizmetler')"><span class="ic" data-ic="grid"></span>Hizmetler</div>
+    </div>
+    <div class="screen-loader" id="loader-iletisim"><div class="spinner dark"></div></div>
+  </div>
+
+  <!-- ============ AYARLAR ============ -->
+  <div class="screen" id="screen-ayarlar">
+    <div class="topbar back-row">
+      <button class="back-btn" onclick="goScreen('hizmetler')" data-ic="back"></button>
+      <h2>Ayarlar</h2>
+    </div>
+    <div class="content" id="content-ayarlar">
+      <div class="settings-item" onclick="goScreen('sicil')">
+        <div class="sic" data-ic="user"></div>
+        <div class="stxt"><div class="st">Kişisel / Kurumsal Bilgi Güncelleme</div><div class="ss">Unvan, temsilci, telefon bilgileri</div></div>
+        <div class="chev" data-ic="back" style="transform:rotate(180deg);"></div>
+      </div>
+      <div class="settings-item" onclick="showToast('Şifre değiştirme ekranı bu örnekte temsili olarak gösterilmektedir.')">
+        <div class="sic" data-ic="lock"></div>
+        <div class="stxt"><div class="st">Şifre Değiştir</div><div class="ss">Giriş şifrenizi güncelleyin</div></div>
+        <div class="chev" data-ic="back" style="transform:rotate(180deg);"></div>
+      </div>
+      <div class="settings-item" onclick="showToast('Bildirim tercihleri kaydedildi.')">
+        <div class="sic" data-ic="bell"></div>
+        <div class="stxt"><div class="st">Bildirim Tercihleri</div><div class="ss">e-Tebligat ve hatırlatma bildirimleri</div></div>
+        <div class="chev" data-ic="back" style="transform:rotate(180deg);"></div>
+      </div>
+      <div class="settings-item" onclick="showToast('Dil tercihi: Türkçe')">
+        <div class="sic" data-ic="globe"></div>
+        <div class="stxt"><div class="st">Dil Seçimi</div><div class="ss">Türkçe</div></div>
+        <div class="chev" data-ic="back" style="transform:rotate(180deg);"></div>
+      </div>
+      <div class="settings-item" onclick="showToast('Gizlilik ve güvenlik ayarları bu örnekte temsili olarak gösterilmektedir.')">
+        <div class="sic" data-ic="shield"></div>
+        <div class="stxt"><div class="st">Gizlilik ve Güvenlik</div><div class="ss">Oturum, cihaz ve erişim yönetimi</div></div>
+        <div class="chev" data-ic="back" style="transform:rotate(180deg);"></div>
+      </div>
+      <div class="settings-item" onclick="showToast('Dijital Vergi Portalı — sürüm 1.0, örnek arayüz.')">
+        <div class="sic" data-ic="info"></div>
+        <div class="stxt"><div class="st">Hakkında</div><div class="ss">Sürüm bilgisi ve yasal notlar</div></div>
+        <div class="chev" data-ic="back" style="transform:rotate(180deg);"></div>
+      </div>
+    </div>
+    <div class="bottomnav">
+      <div class="nitem" onclick="goScreen('home')"><span class="ic" data-ic="home"></span>Ana Sayfa</div>
+      <div class="nitem" onclick="goScreen('hizmetler')"><span class="ic" data-ic="grid"></span>Hizmetler</div>
+    </div>
+    <div class="screen-loader" id="loader-ayarlar"><div class="spinner dark"></div></div>
+  </div>
+
+  <!-- ============ HİZMETLER ============ -->
+  <div class="screen" id="screen-hizmetler">
+    <div class="topbar back-row">
+      <button class="back-btn" onclick="goScreen('home')" data-ic="back"></button>
+      <h2>Hizmetler</h2>
+    </div>
+    <div class="content" id="content-hizmetler">
+      <div class="grid">
+        <div class="tile" onclick="goScreen('odeme')"><div class="ic" data-ic="card"></div><div class="lbl">Borç Ödeme</div></div>
+        <div class="tile" onclick="goScreen('tebligat')"><div class="ic" data-ic="mail"></div><div class="lbl">e-Tebligat</div></div>
+        <div class="tile" onclick="goScreen('sicil')"><div class="ic" data-ic="user"></div><div class="lbl">Sicil Bilgilerim</div></div>
+        <div class="tile" onclick="goScreen('odemelerim')"><div class="ic" data-ic="receipt"></div><div class="lbl">Ödemelerim ve Alındılarım</div></div>
+        <div class="tile" onclick="goScreen('yazi')"><div class="ic" data-ic="doc"></div><div class="lbl">Mükellefiyet / Borç Durum Yazısı</div></div>
+        <div class="tile" onclick="goScreen('arac')"><div class="ic" data-ic="car"></div><div class="lbl">Araç Bilgilerim</div></div>
+        <div class="tile" onclick="goScreen('iletisim')"><div class="ic" data-ic="phone"></div><div class="lbl">İletişim Merkezi</div></div>
+        <div class="tile" onclick="goScreen('ayarlar')"><div class="ic" data-ic="settings"></div><div class="lbl">Ayarlar</div></div>
+        <div class="tile" onclick="doLogout()"><div class="ic" data-ic="logout"></div><div class="lbl">Çıkış Yap</div></div>
+      </div>
+    </div>
+    <div class="bottomnav">
+      <div class="nitem" onclick="goScreen('home')"><span class="ic" data-ic="home"></span>Ana Sayfa</div>
+      <div class="nitem active" onclick="goScreen('hizmetler')"><span class="ic" data-ic="grid"></span>Hizmetler</div>
+    </div>
+    <div class="screen-loader" id="loader-hizmetler"><div class="spinner dark"></div></div>
+  </div>
+
+</div>
+
+<script>
+const VALID_CODE = "1594786320";
+const VALID_PASS = "195600";
+
+/* ---------------- ICONS (line style, currentColor) ---------------- */
+const ICONS = {
+  user:   '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7.5" r="4.5"/></svg>',
+  bell:   '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>',
+  refresh:'<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 0 1 15.5-6.2M21 13a9 9 0 0 1-15.5 6.2"/><path d="M18 2v5h-5M6 22v-5h5"/></svg>',
+  eye:    '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/><circle cx="12" cy="12" r="3"/></svg>',
+  eyeoff: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.9 17.9A10.7 10.7 0 0 1 12 19c-7 0-11-7-11-7a19.4 19.4 0 0 1 4.2-5.1M9.9 4.2A10.6 10.6 0 0 1 12 4c7 0 11 7 11 7a19.6 19.6 0 0 1-2.2 3.1"/><path d="M14.1 14.1a3 3 0 1 1-4.2-4.2"/><line x1="2" y1="2" x2="22" y2="22"/></svg>',
+  clock:  '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  clockok:'<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5"/></svg>',
+  card:   '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></svg>',
+  mail:   '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>',
+  receipt:'<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2.5h14v19l-2.5-1.5L14 21.5 11.5 20 9 21.5 6.5 20 4 21.5v-19Z"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12.5" x2="16" y2="12.5"/></svg>',
+  doc:    '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h8l5 5v14H6Z"/><path d="M14 2.5v5h5"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg>',
+  car:    '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16.5 4.5 10a2 2 0 0 1 2-1.5h11a2 2 0 0 1 2 1.5l1.5 6.5"/><rect x="2" y="16.5" width="20" height="4.5" rx="1.5"/><circle cx="7" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/><line x1="4" y1="12.5" x2="20" y2="12.5"/></svg>',
+  home:   '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 3.5 20.5 11"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-6h4v6"/></svg>',
+  grid:   '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>',
+  back:   '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7"/></svg>',
+  phone:  '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 3.5h4l1.5 5-2.5 2a13 13 0 0 0 6 6l2-2.5 5 1.5v4a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 2.5 5.7a2 2 0 0 1 2-2.2Z"/></svg>',
+  settings:'<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.3"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.6-2-3.5-2.4 1a7.6 7.6 0 0 0-2.6-1.5L14 2h-4l-.4 2.4a7.6 7.6 0 0 0-2.6 1.5l-2.4-1-2 3.5 2 1.6a7.6 7.6 0 0 0 0 3l-2 1.6 2 3.5 2.4-1a7.6 7.6 0 0 0 2.6 1.5L10 22h4l.4-2.4a7.6 7.6 0 0 0 2.6-1.5l2.4 1 2-3.5Z"/></svg>',
+  logout: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><line x1="21" y1="12" x2="9" y2="12"/></svg>',
+  check:  '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.5 2.5L16 9.5"/></svg>',
+  lock:   '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M7.5 10.5V7a4.5 4.5 0 0 1 9 0v3.5"/></svg>',
+  globe:  '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><line x1="3" y1="12" x2="21" y2="12"/></svg>',
+  shield: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 19.5 5.5V11c0 5.5-3.5 8.8-7.5 10.5C8 19.8 4.5 16.5 4.5 11V5.5Z"/><path d="m9 12 2 2 4-4.5"/></svg>',
+  info:   '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16.5"/><circle cx="12" cy="7.8" r="1" fill="currentColor" stroke="none"/></svg>'
+};
+
+function paintIcons(){
+  document.querySelectorAll('[data-ic]').forEach(el=>{
+    const name = el.getAttribute('data-ic');
+    if(ICONS[name]) el.innerHTML = ICONS[name];
+  });
+  document.getElementById('ic-user-slot').innerHTML = ICONS.user;
+  document.getElementById('ic-bell-slot').innerHTML = ICONS.bell;
+  document.getElementById('refreshIcSlot').innerHTML = ICONS.refresh;
+  document.getElementById('eyeIcSlot').innerHTML = ICONS.eye;
+  document.getElementById('lateIcSlot').innerHTML = ICONS.clock + ' Vadesi Geçmiş';
+  document.getElementById('pendingIcSlot').innerHTML = ICONS.clockok + ' Vadesi Gelmemiş';
+  document.getElementById('toggleEye').innerHTML = ICONS.eye;
+  document.getElementById('toggleEyeReg1').innerHTML = ICONS.eye;
+  document.getElementById('toggleEyeReg2').innerHTML = ICONS.eye;
+}
+paintIcons();
+
+function wireEye(btnId, inputId){
+  const btn = document.getElementById(btnId);
+  const inp = document.getElementById(inputId);
+  btn.addEventListener('click', function(){
+    if(inp.type === 'password'){ inp.type = 'text'; this.innerHTML = ICONS.eyeoff; }
+    else { inp.type = 'password'; this.innerHTML = ICONS.eye; }
+  });
+}
+wireEye('toggleEye','userPass');
+wireEye('toggleEyeReg1','regPass1');
+wireEye('toggleEyeReg2','regPass2');
+
+/* ---------------- NAVIGATION w/ loading ---------------- */
+let currentScreen = 'login';
+function goScreen(id){
+  if(id === currentScreen) return;
+  const loadbar = document.getElementById('loadbar');
+  const loader = document.getElementById('loader-'+id);
+  loadbar.classList.remove('active'); void loadbar.offsetWidth; loadbar.classList.add('active');
+  if(loader) loader.classList.add('show');
+
+  setTimeout(()=>{
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+    const el = document.getElementById('screen-'+id);
+    if(el) el.classList.add('active');
+    currentScreen = id;
+
+    const content = document.getElementById('content-'+id);
+    if(content){
+      content.classList.remove('loaded'); content.classList.add('loading');
+      requestAnimationFrame(()=>{
+        content.classList.remove('loading'); content.classList.add('loaded');
+      });
+    }
+    if(loader) setTimeout(()=>loader.classList.remove('show'), 120);
+    setTimeout(()=>loadbar.classList.remove('active'), 350);
+  }, 340);
+}
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(()=>t.classList.remove('show'), 2400);
+}
+
+document.getElementById('loginBtn').addEventListener('click', function(){
+  const code = document.getElementById('userCode').value.trim();
+  const pass = document.getElementById('userPass').value.trim();
+  const err = document.getElementById('loginErr');
+  const btn = this;
+  const label = document.getElementById('loginBtnLabel');
+
+  err.classList.remove('show');
+  btn.disabled = true;
+  label.innerHTML = '<span class="spinner"></span> Giriş yapılıyor...';
+
+  setTimeout(()=>{
+    if(code === VALID_CODE && pass === VALID_PASS){
+      label.innerHTML = ICONS.check + ' Başarılı';
+      setTimeout(()=>{
+        btn.disabled = false;
+        label.textContent = 'Giriş Yap';
+        goScreen('home');
+      }, 350);
+    } else {
+      btn.disabled = false;
+      label.textContent = 'Giriş Yap';
+      err.classList.add('show');
+      btn.classList.remove('shake'); void btn.offsetWidth; btn.classList.add('shake');
+    }
+  }, 900);
+});
+
+document.getElementById('userPass').addEventListener('keydown', function(e){
+  if(e.key === 'Enter'){ document.getElementById('loginBtn').click(); }
+});
+
+document.getElementById('kayitBtn').addEventListener('click', function(){
+  const btn = this;
+  const label = document.getElementById('kayitBtnLabel');
+  const err = document.getElementById('kayitErr');
+  const errTxt = document.getElementById('kayitErrTxt');
+
+  const tckn = document.getElementById('regTckn').value.trim();
+  const unvan = document.getElementById('regUnvan').value.trim();
+  const sirketTuru = document.getElementById('regSirketTuru').value;
+  const mukellefiyet = document.getElementById('regMukellefiyet').value;
+  const tel = document.getElementById('regTel').value.trim();
+  const p1 = document.getElementById('regPass1').value.trim();
+  const p2 = document.getElementById('regPass2').value.trim();
+
+  err.classList.remove('show');
+
+  if(!tckn || !unvan || !sirketTuru || !mukellefiyet || !tel || !p1 || !p2){
+    errTxt.textContent = 'Lütfen tüm alanları eksiksiz doldurun.';
+    err.classList.add('show');
+    return;
+  }
+  if(!/^\d{6}$/.test(p1)){
+    errTxt.textContent = 'Şifre 6 haneli ve yalnızca rakamlardan oluşmalıdır.';
+    err.classList.add('show');
+    return;
+  }
+  if(p1 !== p2){
+    errTxt.textContent = 'Girilen şifreler birbiriyle uyuşmuyor.';
+    err.classList.add('show');
+    return;
+  }
+
+  btn.disabled = true;
+  label.innerHTML = '<span class="spinner"></span> Hesap oluşturuluyor...';
+
+  setTimeout(()=>{
+    label.innerHTML = ICONS.check + ' Hesap oluşturuldu';
+    setTimeout(()=>{
+      btn.disabled = false;
+      label.textContent = 'Kayıt Ol';
+      showToast('Kayıt tamamlandı. Şimdi giriş yapabilirsiniz.');
+      goScreen('login');
+    }, 500);
+  }, 1100);
+});
+
+let debtHidden = false;
+function toggleDebt(){
+  debtHidden = !debtHidden;
+  const amt = document.getElementById('debtAmount');
+  const lbl = document.getElementById('hideLbl');
+  const eyeSlot = document.getElementById('eyeIcSlot');
+  if(debtHidden){ amt.classList.add('hidden'); lbl.textContent = 'Göster'; eyeSlot.innerHTML = ICONS.eyeoff; }
+  else { amt.classList.remove('hidden'); lbl.textContent = 'Gizle'; eyeSlot.innerHTML = ICONS.eye; }
+}
+
+function refreshDebt(){
+  const btn = document.getElementById('refreshBtn');
+  if(btn.classList.contains('spinning')) return;
+  btn.classList.add('spinning');
+  setTimeout(()=>{
+    btn.classList.remove('spinning');
+    showToast('Bilgiler güncellendi.');
+  }, 900);
+}
+
+function doPay(){
+  const label = document.getElementById('payBtnLabel');
+  const original = label.textContent;
+  label.innerHTML = '<span class="spinner dark"></span> İşleniyor...';
+  setTimeout(()=>{
+    label.textContent = original;
+    showToast('Ödeme simülasyonu tamamlandı.');
+  }, 1100);
+}
+
+function genDoc(btn, name){
+  const span = btn.querySelector('.lbl-txt');
+  const original = span.textContent;
+  btn.disabled = true;
+  span.textContent = 'Oluşturuluyor...';
+  const icSlot = btn.querySelector('[data-ic]');
+  if(icSlot) icSlot.innerHTML = '<span class="spinner dark"></span>';
+  setTimeout(()=>{
+    btn.disabled = false;
+    span.textContent = original;
+    if(icSlot) icSlot.innerHTML = ICONS.doc;
+    showToast(name + ' oluşturuldu (bu arayüzde indirme desteklenmiyor).');
+  }, 1100);
+}
+
+function doLogout(){
+  document.getElementById('userCode').value = '';
+  document.getElementById('userPass').value = '';
+  goScreen('login');
+}
+</script>
+</body>
+</html>
