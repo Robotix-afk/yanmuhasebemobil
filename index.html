@@ -113,6 +113,16 @@
     align-items:center;
     padding:calc(48px + env(safe-area-inset-top)) 28px 28px;
   }
+  #screen-login{position:relative;overflow:hidden;}
+  .login-bg{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;}
+  .login-bg .blob{position:absolute;border-radius:50%;filter:blur(38px);opacity:.35;}
+  .login-bg .b1{width:220px;height:220px;background:var(--teal);top:-60px;left:-70px;animation:blobFloat1 9s ease-in-out infinite;}
+  .login-bg .b2{width:260px;height:260px;background:var(--blue);bottom:-90px;right:-90px;animation:blobFloat2 11s ease-in-out infinite;}
+  .login-bg .b3{width:140px;height:140px;background:var(--red);top:40%;right:-60px;opacity:.18;animation:blobFloat1 7.5s ease-in-out infinite reverse;}
+  @keyframes blobFloat1{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(18px,24px) scale(1.08);}}
+  @keyframes blobFloat2{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(-20px,-16px) scale(1.05);}}
+  #screen-login .formscreen{position:relative;z-index:1;}
+
   .login-top{width:100%;display:flex;flex-direction:column;align-items:center;margin-bottom:30px;animation:popIn .5s cubic-bezier(.2,.9,.3,1.2);}
   @keyframes popIn{from{opacity:0;transform:scale(.85) translateY(-8px);}to{opacity:1;transform:scale(1) translateY(0);}}
   .login-top .logo-mark{width:92px;height:92px;margin-bottom:10px;}
@@ -273,8 +283,17 @@
     display:flex;padding:8px 0 max(8px,env(safe-area-inset-bottom));
   }
   .bottomnav .nitem{flex:1;text-align:center;font-size:11px;color:var(--muted);cursor:pointer;transition:color .15s;}
-  .bottomnav .nitem .ic{display:flex;justify-content:center;margin-bottom:3px;font-size:19px;}
+  .bottomnav .nitem .ic{display:flex;justify-content:center;margin-bottom:3px;font-size:19px;transition:transform .2s;}
   .bottomnav .nitem.active{color:var(--blue-dark);font-weight:700;}
+  .bottomnav .nitem.active .ic{transform:translateY(-1px) scale(1.08);}
+  .bottomnav .nitem:active .ic{transform:scale(.88);}
+  .nav-indicator{
+    position:absolute;top:0;left:0;height:3px;width:50%;
+    background:linear-gradient(90deg,var(--teal),var(--blue));border-radius:0 0 4px 4px;
+    transform-origin:center;animation:navPop .4s cubic-bezier(.3,1.3,.4,1);
+  }
+  .nav-indicator.right{left:50%;}
+  @keyframes navPop{from{opacity:0;transform:scaleX(.3);}to{opacity:1;transform:scaleX(1);}}
 
   /* ---------- GENERIC SUBPAGE ---------- */
   .info-card{background:var(--card);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,.06);}
@@ -298,8 +317,14 @@
 
   .empty-box{
     text-align:center;color:var(--muted);font-size:13px;padding:40px 10px;
+    animation:emptyIn .45s cubic-bezier(.2,.9,.3,1.1);
   }
-  .empty-box .bigic{display:flex;justify-content:center;margin-bottom:10px;font-size:34px;color:#c3cad1;}
+  .empty-box .bigic{
+    display:flex;justify-content:center;margin-bottom:10px;font-size:34px;color:#c3cad1;
+    animation:emptyFloat 2.6s ease-in-out infinite;
+  }
+  @keyframes emptyIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+  @keyframes emptyFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
 
   .doc-btn{
     width:100%;padding:13px;border-radius:10px;border:1.5px solid var(--blue);
@@ -401,6 +426,16 @@
     text-decoration:none;cursor:pointer;
   }
 
+  /* ---------- SSS AKORDEON ---------- */
+  .faq-item{background:var(--card);border-radius:12px;margin-bottom:9px;box-shadow:0 1px 4px rgba(0,0,0,.05);overflow:hidden;}
+  .faq-q{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 14px;cursor:pointer;font-size:13.5px;font-weight:600;}
+  .faq-q .chev{flex-shrink:0;transition:transform .25s;color:var(--muted);display:flex;}
+  .faq-item.open .faq-q .chev{transform:rotate(90deg);color:var(--teal);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s ease;padding:0 14px;}
+  .faq-item.open .faq-a{max-height:160px;padding:0 14px 14px;}
+  .faq-a p{font-size:12.5px;color:var(--muted);line-height:1.6;}
+  .faq-title{font-size:13.5px;font-weight:700;margin:18px 0 10px;color:var(--text);}
+
   .toast{
     position:absolute;left:50%;bottom:90px;transform:translateX(-50%) translateY(10px);
     background:#1a2430;color:#fff;padding:10px 18px;border-radius:30px;font-size:12.5px;
@@ -419,6 +454,23 @@
     opacity:0;pointer-events:none;transition:opacity .15s;
   }
   .screen-loader.show{opacity:1;pointer-events:auto;}
+
+  /* ---------- OTURUM ZAMAN AŞIMI MODALI ---------- */
+  .idle-modal{
+    position:absolute;inset:0;z-index:260;background:rgba(10,14,20,.55);
+    display:flex;align-items:center;justify-content:center;padding:24px;
+    opacity:0;pointer-events:none;transition:opacity .25s;
+  }
+  .idle-modal.show{opacity:1;pointer-events:auto;}
+  .idle-card{
+    background:var(--card);border-radius:16px;padding:26px 22px;text-align:center;
+    max-width:300px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.35);
+    animation:popIn .35s cubic-bezier(.2,.9,.3,1.2);
+  }
+  .idle-card .idle-ic{display:flex;justify-content:center;font-size:30px;color:var(--blue);margin-bottom:10px;}
+  .idle-card h3{font-size:16px;margin-bottom:8px;}
+  .idle-card p{font-size:12.5px;color:var(--muted);line-height:1.6;margin-bottom:14px;}
+  .idle-card .idle-count{font-size:30px;font-weight:800;color:var(--red);margin-bottom:16px;}
 </style>
 </head>
 <body>
@@ -442,8 +494,21 @@
   <!-- TOAST -->
   <div class="toast" id="toast"></div>
 
+  <!-- OTURUM ZAMAN AŞIMI -->
+  <div class="idle-modal" id="idleModal">
+    <div class="idle-card">
+      <div class="idle-ic" data-ic="clock"></div>
+      <h3>Hâlâ orada mısınız?</h3>
+      <p>Güvenliğiniz için bir süredir herhangi bir işlem yapılmadığını fark ettik.</p>
+      <div class="idle-count" id="idleCountdown">15</div>
+      <button class="btn-primary" onclick="continueSession()">Oturumu Sürdür</button>
+      <button class="btn-secondary" onclick="endSessionNow()">Çıkış Yap</button>
+    </div>
+  </div>
+
   <!-- ============ LOGIN SCREEN ============ -->
   <div class="screen active" id="screen-login">
+    <div class="login-bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
     <div class="formscreen" style="flex:1;display:flex;flex-direction:column;overflow-y:auto;">
       <div class="login-top">
         <svg class="logo-mark" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
@@ -660,6 +725,7 @@
     <div class="bottomnav">
       <div class="nitem active" onclick="goScreen('home')"><span class="ic" data-ic="home"></span>Ana Sayfa</div>
       <div class="nitem" onclick="goScreen('hizmetler')"><span class="ic" data-ic="grid"></span>Hizmetler</div>
+      <div class="nav-indicator"></div>
     </div>
     <div class="screen-loader" id="loader-home"><div class="spinner dark"></div></div>
   </div>
@@ -921,6 +987,24 @@
         <div class="info-line"><span class="k">Çalışma Saatleri</span><span class="v">7/24</span></div>
         <div class="info-line"><span class="k">Canlı Destek</span><span class="v">Uygulama içi sohbet</span></div>
       </div>
+
+      <div class="faq-title">Sıkça Sorulan Sorular</div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q"><span>Borcumu nasıl öğrenip ödeyebilirim?</span><span class="chev" data-ic="back" style="transform:rotate(180deg);"></span></div>
+        <div class="faq-a"><p>Ana sayfadaki "Toplam Borç" kartından güncel borcunuzu görebilir, "Borç Ödeme" bölümünden ödemek istediğiniz kalemleri seçip tek seferde veya taksitle ödeyebilirsiniz.</p></div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q"><span>e-Tebligat nedir, nasıl onaylarım?</span><span class="chev" data-ic="back" style="transform:rotate(180deg);"></span></div>
+        <div class="faq-a"><p>Size elektronik olarak iletilen resmi yazılara "e-Tebligat" bölümünden ulaşabilirsiniz. İlgili yazıyı açıp "Okudum Onaylıyorum" butonuna basarak tebligatı onaylayabilirsiniz.</p></div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q"><span>Mükellefiyet/Borç Durum Yazısı ne işe yarar?</span><span class="chev" data-ic="back" style="transform:rotate(180deg);"></span></div>
+        <div class="faq-a"><p>Resmi işlemlerde kullanabileceğiniz, mükellefiyet durumunuzu veya borcunuzun olup olmadığını gösteren bir belgedir. "Hizmetler" bölümünden talep edebilirsiniz.</p></div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q"><span>Şifremi unuttum, ne yapmalıyım?</span><span class="chev" data-ic="back" style="transform:rotate(180deg);"></span></div>
+        <div class="faq-a"><p>Giriş ekranından şifrenizi sıfırlayamıyorsanız, 189 VİMER hattını arayarak veya Ayarlar &gt; Şifre Değiştir bölümünü kullanarak destek alabilirsiniz.</p></div>
+      </div>
     </div>
     <div class="bottomnav">
       <div class="nitem" onclick="goScreen('home')"><span class="ic" data-ic="home"></span>Ana Sayfa</div>
@@ -1001,6 +1085,7 @@
     <div class="bottomnav">
       <div class="nitem" onclick="goScreen('home')"><span class="ic" data-ic="home"></span>Ana Sayfa</div>
       <div class="nitem active" onclick="goScreen('hizmetler')"><span class="ic" data-ic="grid"></span>Hizmetler</div>
+      <div class="nav-indicator right"></div>
     </div>
     <div class="screen-loader" id="loader-hizmetler"><div class="spinner dark"></div></div>
   </div>
@@ -1095,7 +1180,15 @@ function goScreen(id){
     setTimeout(()=>loadbar.classList.remove('active'), 350);
 
     if(id === 'tebligat'){ unread = 0; updateBellBadge(); }
+    if(typeof resetIdleTimer === 'function') resetIdleTimer();
   }, 340);
+}
+
+/* ---------------- SSS AKORDEON ---------------- */
+function toggleFaq(item){
+  const wasOpen = item.classList.contains('open');
+  item.parentElement.querySelectorAll('.faq-item.open').forEach(function(o){ o.classList.remove('open'); });
+  if(!wasOpen) item.classList.add('open');
 }
 
 function showToast(msg, onClick){
@@ -1435,6 +1528,66 @@ function doLogout(){
   document.getElementById('userPass').value = '';
   goScreen('login');
 }
+
+/* ---------------- OTURUM ZAMAN AŞIMI (DEMO) ---------------- */
+const IDLE_WARN_AFTER = 50000;   // bu demoda 50 sn hareketsizlikte uyarı
+const IDLE_COUNTDOWN  = 15;      // uyarıdan sonra geri sayım (sn)
+let idleWarnTimer = null;
+let idleCountdownTimer = null;
+let idleSecondsLeft = IDLE_COUNTDOWN;
+
+function isLoggedInScreen(){
+  return currentScreen !== 'login' && currentScreen !== 'kayit';
+}
+
+function resetIdleTimer(){
+  clearTimeout(idleWarnTimer);
+  if(!isLoggedInScreen()) return;
+  const modal = document.getElementById('idleModal');
+  if(modal && modal.classList.contains('show')) return;
+  idleWarnTimer = setTimeout(showIdleModal, IDLE_WARN_AFTER);
+}
+
+function showIdleModal(){
+  if(!isLoggedInScreen()) return;
+  const modal = document.getElementById('idleModal');
+  const countEl = document.getElementById('idleCountdown');
+  idleSecondsLeft = IDLE_COUNTDOWN;
+  countEl.textContent = idleSecondsLeft;
+  modal.classList.add('show');
+  clearInterval(idleCountdownTimer);
+  idleCountdownTimer = setInterval(function(){
+    idleSecondsLeft--;
+    countEl.textContent = idleSecondsLeft;
+    if(idleSecondsLeft <= 0){
+      clearInterval(idleCountdownTimer);
+      modal.classList.remove('show');
+      doLogout();
+      showToast('Hareketsizlik nedeniyle oturum sonlandırıldı.');
+    }
+  }, 1000);
+}
+
+function continueSession(){
+  clearInterval(idleCountdownTimer);
+  document.getElementById('idleModal').classList.remove('show');
+  resetIdleTimer();
+}
+
+function endSessionNow(){
+  clearInterval(idleCountdownTimer);
+  document.getElementById('idleModal').classList.remove('show');
+  doLogout();
+}
+
+['mousemove','mousedown','touchstart','keydown','click','scroll'].forEach(function(evt){
+  document.addEventListener(evt, function(){
+    const modal = document.getElementById('idleModal');
+    if(modal && modal.classList.contains('show')) return;
+    resetIdleTimer();
+  }, {passive:true});
+});
+resetIdleTimer();
 
 /* ---------------- SPLASH ---------------- */
 setTimeout(()=>{
