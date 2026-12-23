@@ -24,6 +24,15 @@
     --muted:#6b7684;
     --border:#e4e8ec;
   }
+  body.dark{
+    --bg:#121820;
+    --card:#1c232c;
+    --text:#eef1f4;
+    --muted:#8d98a3;
+    --border:#2b333c;
+    background:#05080c;
+  }
+  body.dark #phone{box-shadow:0 0 50px rgba(0,0,0,.6);}
   *{box-sizing:border-box;margin:0;padding:0;}
   body{
     font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;
@@ -51,6 +60,19 @@
   #loadbar{position:absolute;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--teal),var(--blue));z-index:200;opacity:0;transition:opacity .15s;}
   #loadbar.active{opacity:1;animation:loadbar-run .5s ease forwards;}
   @keyframes loadbar-run{0%{width:0%;}60%{width:75%;}100%{width:100%;}}
+
+  /* ---------- SPLASH ---------- */
+  #splash{
+    position:absolute;inset:0;z-index:300;
+    background:linear-gradient(160deg,var(--blue-dark),var(--teal));
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    transition:opacity .4s ease,visibility .4s;
+  }
+  #splash.hide{opacity:0;visibility:hidden;pointer-events:none;}
+  #splash .logo-mark{width:104px;height:104px;margin-bottom:14px;animation:splashPop .55s cubic-bezier(.2,.9,.3,1.2);}
+  #splash .brand-text b{color:#fff;}
+  #splash .brand-text span{color:#ffe0e0;}
+  @keyframes splashPop{from{opacity:0;transform:scale(.7);}to{opacity:1;transform:scale(1);}}
 
   /* ---------- SPINNER ---------- */
   .spinner{
@@ -165,8 +187,13 @@
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
   .topbar .who .num{font-size:11px;opacity:.75;margin-top:2px;}
   .topbar .bell{font-size:19px;cursor:pointer;position:relative;flex-shrink:0;}
-  .topbar .bell .dot{position:absolute;top:-2px;right:-2px;width:8px;height:8px;background:var(--red);border-radius:50%;animation:pulse 1.6s ease infinite;}
-  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(226,27,27,.5);}50%{box-shadow:0 0 0 4px rgba(226,27,27,0);}}
+  .topbar .bell .badge-count{
+    position:absolute;top:-6px;right:-8px;min-width:16px;height:16px;padding:0 4px;
+    background:var(--red);border-radius:10px;font-size:9.5px;font-weight:700;color:#fff;
+    display:flex;align-items:center;justify-content:center;line-height:1;
+  }
+  .topbar .bell.pulse .badge-count{animation:pulse 1.4s ease 2;}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(226,27,27,.55);}50%{box-shadow:0 0 0 5px rgba(226,27,27,0);}}
   .back-row{display:flex;align-items:center;gap:10px;}
   .back-btn{background:none;border:none;color:#fff;cursor:pointer;padding:4px;display:flex;font-size:20px;}
   .topbar h2{font-size:15px;font-weight:700;}
@@ -214,6 +241,31 @@
   .promo .pb{font-size:13.5px;font-weight:700;line-height:1.3;}
   .promo .logo-mark{width:34px;height:34px;flex-shrink:0;}
 
+  .announce-wrap{margin-bottom:4px;}
+  .announce-track{
+    display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;
+    padding-bottom:4px;margin-bottom:14px;
+  }
+  .announce-track::-webkit-scrollbar{display:none;}
+  .announce-track .promo{flex:0 0 87%;min-width:0;scroll-snap-align:start;margin-bottom:0;}
+  .announce-dots{display:flex;justify-content:center;gap:5px;margin:-8px 0 18px;}
+  .announce-dots span{width:5px;height:5px;border-radius:50%;background:var(--border);}
+
+  /* ---------- DEBT TREND CHART ---------- */
+  .debt-chart{margin-top:14px;padding-top:12px;border-top:1px solid var(--border);}
+  .debt-chart .chart-title{font-size:11px;color:var(--muted);margin-bottom:6px;}
+  .debt-chart svg{width:100%;height:46px;display:block;}
+  .debt-chart .chart-labels{display:flex;justify-content:space-between;font-size:9.5px;color:var(--muted);margin-top:4px;padding:0 1px;}
+
+  /* ---------- SECONDARY / BIOMETRIC BUTTON ---------- */
+  .btn-secondary{
+    width:100%;padding:13px;border-radius:10px;border:1.5px solid var(--border);
+    background:transparent;color:var(--text);font-size:13.5px;font-weight:600;
+    cursor:pointer;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px;
+    transition:background .15s,transform .1s;
+  }
+  .btn-secondary:active{transform:scale(.98);background:rgba(127,127,127,.08);}
+
   /* ---------- BOTTOM NAV ---------- */
   .bottomnav{
     position:absolute;left:0;right:0;bottom:0;
@@ -255,6 +307,44 @@
     display:flex;align-items:center;justify-content:center;gap:8px;transition:background .15s;
   }
   .doc-btn:active{background:#eef4fb;}
+
+  /* ---------- BORÇ ÖDEME: SEÇİLEBİLİR LİSTE ---------- */
+  .pay-item{
+    background:var(--card);border-radius:12px;padding:13px 14px;margin-bottom:10px;
+    display:flex;align-items:center;gap:12px;box-shadow:0 1px 4px rgba(0,0,0,.05);cursor:pointer;
+    transition:opacity .2s;
+  }
+  .pay-item input[type=checkbox]{width:19px;height:19px;accent-color:var(--teal);flex-shrink:0;}
+  .pay-item .pi-mid{flex:1;min-width:0;}
+  .pay-item .pi-t{font-size:13.5px;font-weight:600;margin-bottom:3px;}
+  .pay-item .pi-s{font-size:11.5px;color:var(--muted);}
+  .pay-item .pi-r{text-align:right;flex-shrink:0;}
+  .pay-item.paid{opacity:.55;}
+
+  .pay-summary{
+    background:linear-gradient(120deg,var(--blue-dark),var(--blue));color:#fff;border-radius:14px;
+    padding:16px;margin:4px 0 16px;display:flex;justify-content:space-between;align-items:center;
+  }
+  .pay-summary .ps-lbl{font-size:12px;opacity:.85;}
+  .pay-summary .ps-amt{font-size:21px;font-weight:800;margin-top:2px;}
+
+  .method-item{
+    display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--border);
+    cursor:pointer;font-size:13.5px;
+  }
+  .method-item:last-child{border-bottom:none;}
+  .method-item input[type=radio]{width:18px;height:18px;accent-color:var(--teal);flex-shrink:0;}
+  .method-item .mi-ic{width:32px;height:32px;border-radius:8px;background:var(--bg);color:var(--muted);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:15px;}
+  .method-item.disabled{color:var(--muted);cursor:default;}
+  .method-item.disabled .mi-ic{opacity:.6;}
+
+  .receipt-card{
+    background:var(--card);border-radius:14px;padding:18px;margin-top:4px;box-shadow:0 1px 4px rgba(0,0,0,.06);
+    display:none;
+  }
+  .receipt-card.show{display:block;animation:contentIn .35s ease;}
+  .receipt-card .rc-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;color:#1a9a53;font-weight:700;font-size:14px;}
+  .receipt-card .rc-head svg{width:22px;height:22px;}
 
   /* ---------- SETTINGS LIST ---------- */
   .settings-item{
@@ -305,6 +395,20 @@
 <body>
 <div id="phone">
   <div id="loadbar"></div>
+
+  <!-- SPLASH -->
+  <div id="splash">
+    <svg class="logo-mark" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <path d="M20 60 L70 60 L100 150 L80 150 Z" fill="#fff" opacity=".95"/>
+      <path d="M85 25 C115 20 140 45 135 75 C132 95 118 108 100 150 L80 150 C95 115 112 95 112 72 C112 50 100 35 78 32 Z" fill="#fff" opacity=".65"/>
+      <ellipse cx="160" cy="55" rx="22" ry="17" fill="#ffe0e0" transform="rotate(-25 160 55)"/>
+      <path d="M135 90 L178 90 L148 150 L120 150 Z" fill="#ffe0e0"/>
+    </svg>
+    <div class="brand-text">
+      <b>DİJİTAL VERGİ PORTALI</b>
+      <span>Yükleniyor...</span>
+    </div>
+  </div>
 
   <!-- TOAST -->
   <div class="toast" id="toast"></div>
@@ -358,6 +462,8 @@
       </label>
 
       <button class="btn-primary" id="loginBtn"><span id="loginBtnLabel">Giriş Yap</span></button>
+
+      <button class="btn-secondary" id="biometricBtn" type="button"><span data-ic="fingerprint"></span><span id="biometricBtnLabel">Face ID / Touch ID ile Giriş (Demo)</span></button>
 
       <div class="signup">Hesabın yok mu? <a onclick="goScreen('kayit')">Kayıt Ol</a></div>
       <div class="fineprint">Dijital Vergi Portalı bağımsız, kurgusal bir arayüz örneğidir;<br>herhangi bir resmi kurumla bağlantısı yoktur.</div>
@@ -450,7 +556,10 @@
         <div class="name" id="homeCompanyName">YANMUHASEBE BİLGİ İŞLETİM ŞİRKETİ SANAYİ VE ANONİM ŞİRKETİ</div>
         <div class="num">1594786320</div>
       </div>
-      <div class="bell" onclick="showToast('Yeni bildiriminiz bulunmuyor.')" id="ic-bell-slot"></div>
+      <div class="bell" onclick="goScreen('tebligat')" id="bellWrap">
+        <span id="ic-bell-slot"></span>
+        <span class="badge-count" id="bellBadge" style="display:flex;">1</span>
+      </div>
     </div>
 
     <div class="content" id="content-home">
@@ -474,6 +583,12 @@
           </div>
         </div>
         <div class="updated">Son güncelleme zamanı: 23/12/2026 00:05:11</div>
+
+        <div class="debt-chart">
+          <div class="chart-title">Son 6 Ay — Toplam Borç Eğilimi (örnek)</div>
+          <div id="debtChartSvg"></div>
+          <div class="chart-labels"><span>Tem</span><span>Ağu</span><span>Eyl</span><span>Eki</span><span>Kas</span><span>Ara</span></div>
+        </div>
       </div>
 
       <div class="grid">
@@ -485,14 +600,32 @@
         <div class="tile" onclick="goScreen('arac')"><div class="ic" data-ic="car"></div><div class="lbl">Araç Bilgilerim</div></div>
       </div>
 
-      <div class="promo">
-        <svg class="logo-mark" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-          <path d="M20 60 L70 60 L100 150 L80 150 Z" fill="#fff" opacity=".9"/>
-          <path d="M85 25 C115 20 140 45 135 75 C132 95 118 108 100 150 L80 150 C95 115 112 95 112 72 C112 50 100 35 78 32 Z" fill="#fff" opacity=".6"/>
-        </svg>
-        <div>
-          <div class="pt">Sizin için yenilendik</div>
-          <div class="pb">Dijital Vergi Portalı ile işlemlerinizi kolay ve hızlı şekilde gerçekleştirin.</div>
+      <div class="announce-wrap">
+        <div class="announce-track">
+          <div class="promo">
+            <svg class="logo-mark" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20 60 L70 60 L100 150 L80 150 Z" fill="#fff" opacity=".9"/>
+              <path d="M85 25 C115 20 140 45 135 75 C132 95 118 108 100 150 L80 150 C95 115 112 95 112 72 C112 50 100 35 78 32 Z" fill="#fff" opacity=".6"/>
+            </svg>
+            <div>
+              <div class="pt">Sizin için yenilendik</div>
+              <div class="pb">Dijital Vergi Portalı ile işlemlerinizi kolay ve hızlı şekilde gerçekleştirin.</div>
+            </div>
+          </div>
+          <div class="promo" style="background:linear-gradient(120deg,#d0882f,#c23a3a);">
+            <div data-ic="bell" style="font-size:30px;flex-shrink:0;"></div>
+            <div>
+              <div class="pt">Bildirimler aktif</div>
+              <div class="pb">Yeni e-Tebligat'lar geldiğinde anlık olarak bilgilendirileceksiniz.</div>
+            </div>
+          </div>
+          <div class="promo" style="background:linear-gradient(120deg,#1a7a4a,#0e9b9b);">
+            <div data-ic="card" style="font-size:30px;flex-shrink:0;"></div>
+            <div>
+              <div class="pt">Taksitli ödeme</div>
+              <div class="pb">Borçlarınızı tek seferde ya da 2, 3 veya 6 taksitle ödeyebilirsiniz.</div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -539,19 +672,68 @@
       <h2>Borç Ödeme</h2>
     </div>
     <div class="content" id="content-odeme">
-      <div class="list-item">
-        <div><div class="li-t">KDV - Kasım 2026</div><div class="li-s">Son ödeme: 26.12.2026</div></div>
-        <div class="li-r"><div style="font-weight:700;">553,10 TL</div><span class="badge red">Vadesi Geçmiş</span></div>
+      <label class="pay-item" data-name="KDV - Kasım 2026" data-amount="553.10">
+        <input type="checkbox" class="pay-check" checked onchange="updatePaySummary()">
+        <div class="pi-mid"><div class="pi-t">KDV - Kasım 2026</div><div class="pi-s">Son ödeme: 26.12.2026</div></div>
+        <div class="pi-r"><div style="font-weight:700;">553,10 TL</div><span class="badge red">Vadesi Geçmiş</span></div>
+      </label>
+      <label class="pay-item" data-name="Gelir Vergisi Stopajı" data-amount="4250.00">
+        <input type="checkbox" class="pay-check" onchange="updatePaySummary()">
+        <div class="pi-mid"><div class="pi-t">Gelir Vergisi Stopajı</div><div class="pi-s">Son ödeme: 10.01.2027</div></div>
+        <div class="pi-r"><div style="font-weight:700;">4.250,00 TL</div><span class="badge blue">Bekliyor</span></div>
+      </label>
+      <label class="pay-item" data-name="Damga Vergisi" data-amount="5634.55">
+        <input type="checkbox" class="pay-check" onchange="updatePaySummary()">
+        <div class="pi-mid"><div class="pi-t">Damga Vergisi</div><div class="pi-s">Son ödeme: 20.01.2027</div></div>
+        <div class="pi-r"><div style="font-weight:700;">5.634,55 TL</div><span class="badge blue">Bekliyor</span></div>
+      </label>
+
+      <div class="pay-summary">
+        <div><div class="ps-lbl">Seçili Toplam</div><div class="ps-amt" id="paySelectedTotal">553,10 TL</div></div>
+        <div data-ic="card" style="font-size:26px;opacity:.85;"></div>
       </div>
-      <div class="list-item">
-        <div><div class="li-t">Gelir Vergisi Stopajı</div><div class="li-s">Son ödeme: 10.01.2027</div></div>
-        <div class="li-r"><div style="font-weight:700;">4.250,00 TL</div><span class="badge blue">Bekliyor</span></div>
+
+      <div class="info-card">
+        <h3>Ödeme Yöntemi</h3>
+        <label class="method-item">
+          <input type="radio" name="payMethod" checked>
+          <div class="mi-ic" data-ic="card"></div>
+          <div style="flex:1;">Demo Kart •••• 4521 <span style="color:var(--muted);">(Visa)</span></div>
+        </label>
+        <label class="method-item">
+          <input type="radio" name="payMethod">
+          <div class="mi-ic" data-ic="card"></div>
+          <div style="flex:1;">Demo Kart •••• 7788 <span style="color:var(--muted);">(Mastercard)</span></div>
+        </label>
+        <div class="method-item disabled">
+          <input type="radio" disabled>
+          <div class="mi-ic" data-ic="card"></div>
+          <div style="flex:1;">Yeni Kart Ekle <span style="color:var(--muted);">(bu arayüzde devre dışı)</span></div>
+        </div>
       </div>
-      <div class="list-item">
-        <div><div class="li-t">Damga Vergisi</div><div class="li-s">Son ödeme: 20.01.2027</div></div>
-        <div class="li-r"><div style="font-weight:700;">5.634,55 TL</div><span class="badge blue">Bekliyor</span></div>
+
+      <div class="info-card">
+        <h3>Taksit Seçeneği</h3>
+        <div class="input-wrap" style="border:none;padding-bottom:0;">
+          <select id="paymentInstallment" style="width:100%;">
+            <option value="Peşin">Peşin (Taksitsiz)</option>
+            <option value="2 Taksit">2 Taksit</option>
+            <option value="3 Taksit">3 Taksit</option>
+            <option value="6 Taksit">6 Taksit</option>
+          </select>
+        </div>
       </div>
-      <button class="doc-btn" id="payBtn" onclick="doPay()"><span id="payBtnLabel">Seçili Borçları Öde</span></button>
+
+      <button class="doc-btn" id="payBtn" onclick="doPay()"><span data-ic="card"></span><span id="payBtnLabel">Seçili Borçları Öde</span></button>
+
+      <div class="receipt-card" id="receiptCard">
+        <div class="rc-head"><span data-ic="check"></span> Ödeme Başarılı</div>
+        <div class="info-line"><span class="k">Tarih</span><span class="v" id="rcDate">-</span></div>
+        <div class="info-line"><span class="k">Yöntem</span><span class="v" id="rcMethod">-</span></div>
+        <div class="info-line"><span class="k">Taksit</span><span class="v" id="rcInstallment">-</span></div>
+        <div class="info-line"><span class="k">Tutar</span><span class="v" id="rcAmount">-</span></div>
+        <div class="info-line"><span class="k">Durum</span><span class="v"><span class="badge green">Tamamlandı</span></span></div>
+      </div>
     </div>
     <div class="bottomnav">
       <div class="nitem" onclick="goScreen('home')"><span class="ic" data-ic="home"></span>Ana Sayfa</div>
@@ -567,17 +749,19 @@
       <h2>e-Tebligat</h2>
     </div>
     <div class="content" id="content-tebligat">
-      <div class="list-item">
-        <div><div class="li-t">Vergi/Ceza İhbarnamesi</div><div class="li-s">15.12.2026 tarihinde iletildi</div></div>
-        <div class="li-r"><span class="badge blue">Okunmadı</span></div>
-      </div>
-      <div class="list-item">
-        <div><div class="li-t">Ödeme Hatırlatma Bildirimi</div><div class="li-s">02.12.2026 tarihinde iletildi</div></div>
-        <div class="li-r"><span class="badge green">Okundu</span></div>
-      </div>
-      <div class="list-item">
-        <div><div class="li-t">Beyanname Onay Bildirimi</div><div class="li-s">18.11.2026 tarihinde iletildi</div></div>
-        <div class="li-r"><span class="badge green">Okundu</span></div>
+      <div id="tebligatList">
+        <div class="list-item">
+          <div><div class="li-t">Vergi/Ceza İhbarnamesi</div><div class="li-s">15.12.2026 tarihinde iletildi</div></div>
+          <div class="li-r"><span class="badge blue">Okunmadı</span></div>
+        </div>
+        <div class="list-item">
+          <div><div class="li-t">Ödeme Hatırlatma Bildirimi</div><div class="li-s">02.12.2026 tarihinde iletildi</div></div>
+          <div class="li-r"><span class="badge green">Okundu</span></div>
+        </div>
+        <div class="list-item">
+          <div><div class="li-t">Beyanname Onay Bildirimi</div><div class="li-s">18.11.2026 tarihinde iletildi</div></div>
+          <div class="li-r"><span class="badge green">Okundu</span></div>
+        </div>
       </div>
     </div>
     <div class="bottomnav">
@@ -594,17 +778,19 @@
       <h2>Ödemelerim ve Alındılarım</h2>
     </div>
     <div class="content" id="content-odemelerim">
-      <div class="list-item">
-        <div><div class="li-t">KDV - Ekim 2026</div><div class="li-s">Ödeme tarihi: 25.11.2026</div></div>
-        <div class="li-r"><div style="font-weight:700;">3.120,00 TL</div><span class="badge green">Ödendi</span></div>
-      </div>
-      <div class="list-item">
-        <div><div class="li-t">Gelir Vergisi Stopajı - Ekim</div><div class="li-s">Ödeme tarihi: 10.11.2026</div></div>
-        <div class="li-r"><div style="font-weight:700;">2.980,00 TL</div><span class="badge green">Ödendi</span></div>
-      </div>
-      <div class="list-item">
-        <div><div class="li-t">Damga Vergisi - Eylül</div><div class="li-s">Ödeme tarihi: 18.10.2026</div></div>
-        <div class="li-r"><div style="font-weight:700;">1.455,20 TL</div><span class="badge green">Ödendi</span></div>
+      <div id="odemelerimList">
+        <div class="list-item">
+          <div><div class="li-t">KDV - Ekim 2026</div><div class="li-s">Ödeme tarihi: 25.11.2026</div></div>
+          <div class="li-r"><div style="font-weight:700;">3.120,00 TL</div><span class="badge green">Ödendi</span></div>
+        </div>
+        <div class="list-item">
+          <div><div class="li-t">Gelir Vergisi Stopajı - Ekim</div><div class="li-s">Ödeme tarihi: 10.11.2026</div></div>
+          <div class="li-r"><div style="font-weight:700;">2.980,00 TL</div><span class="badge green">Ödendi</span></div>
+        </div>
+        <div class="list-item">
+          <div><div class="li-t">Damga Vergisi - Eylül</div><div class="li-s">Ödeme tarihi: 18.10.2026</div></div>
+          <div class="li-r"><div style="font-weight:700;">1.455,20 TL</div><span class="badge green">Ödendi</span></div>
+        </div>
       </div>
     </div>
     <div class="bottomnav">
@@ -710,6 +896,11 @@
         <div class="stxt"><div class="st">Dil Seçimi</div><div class="ss">Türkçe</div></div>
         <div class="chev" data-ic="back" style="transform:rotate(180deg);"></div>
       </div>
+      <div class="settings-item" onclick="toggleDarkMode()">
+        <div class="sic" data-ic="moon"></div>
+        <div class="stxt"><div class="st">Görünüm</div><div class="ss" id="themeToggleLabel">Açık (Light)</div></div>
+        <div class="chev" data-ic="back" style="transform:rotate(180deg);"></div>
+      </div>
       <div class="settings-item" onclick="showToast('Gizlilik ve güvenlik ayarları bu örnekte temsili olarak gösterilmektedir.')">
         <div class="sic" data-ic="shield"></div>
         <div class="stxt"><div class="st">Gizlilik ve Güvenlik</div><div class="ss">Oturum, cihaz ve erişim yönetimi</div></div>
@@ -784,7 +975,9 @@ const ICONS = {
   lock:   '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M7.5 10.5V7a4.5 4.5 0 0 1 9 0v3.5"/></svg>',
   globe:  '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><line x1="3" y1="12" x2="21" y2="12"/></svg>',
   shield: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 19.5 5.5V11c0 5.5-3.5 8.8-7.5 10.5C8 19.8 4.5 16.5 4.5 11V5.5Z"/><path d="m9 12 2 2 4-4.5"/></svg>',
-  info:   '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16.5"/><circle cx="12" cy="7.8" r="1" fill="currentColor" stroke="none"/></svg>'
+  info:   '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16.5"/><circle cx="12" cy="7.8" r="1" fill="currentColor" stroke="none"/></svg>',
+  moon:   '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>',
+  fingerprint:'<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a7 7 0 0 1 7 7v2.5"/><path d="M12 3a7 7 0 0 0-7 7v2a15 15 0 0 1-1.5 6.5"/><path d="M8.5 20.5A12 12 0 0 0 9.5 14v-4a2.5 2.5 0 0 1 5 0v6.5"/><path d="M12 10v4.5a9 9 0 0 0 1 4"/><path d="M15.5 10v4a13 13 0 0 1-.3 2.8"/></svg>'
 };
 
 function paintIcons(){
@@ -840,6 +1033,8 @@ function goScreen(id){
     }
     if(loader) setTimeout(()=>loader.classList.remove('show'), 120);
     setTimeout(()=>loadbar.classList.remove('active'), 350);
+
+    if(id === 'tebligat'){ unread = 0; updateBellBadge(); }
   }, 340);
 }
 
@@ -949,15 +1144,114 @@ function refreshDebt(){
   }, 900);
 }
 
-function doPay(){
-  const label = document.getElementById('payBtnLabel');
-  const original = label.textContent;
-  label.innerHTML = '<span class="spinner dark"></span> İşleniyor...';
-  setTimeout(()=>{
-    label.textContent = original;
-    showToast('Ödeme simülasyonu tamamlandı.');
-  }, 1100);
+function formatTRY(n){
+  return n.toLocaleString('tr-TR', {minimumFractionDigits:2, maximumFractionDigits:2}) + ' TL';
 }
+
+function updatePaySummary(){
+  let total = 0;
+  document.querySelectorAll('#content-odeme .pay-check:checked').forEach(c=>{
+    total += parseFloat(c.closest('.pay-item').dataset.amount);
+  });
+  const elTotal = document.getElementById('paySelectedTotal');
+  if(elTotal) elTotal.textContent = formatTRY(total);
+}
+updatePaySummary();
+
+function doPay(){
+  const checks = document.querySelectorAll('#content-odeme .pay-check:checked');
+  if(checks.length === 0){ showToast('Lütfen ödemek istediğiniz borçları seçin.'); return; }
+
+  const btn = document.getElementById('payBtn');
+  const label = document.getElementById('payBtnLabel');
+  const items = [];
+  checks.forEach(c=>{
+    const el = c.closest('.pay-item');
+    items.push({ name: el.dataset.name, amount: parseFloat(el.dataset.amount), el });
+  });
+  const total = items.reduce((s,i)=>s+i.amount, 0);
+  const methodLabel = document.querySelector('input[name="payMethod"]:checked').closest('.method-item').querySelector('div[style]').textContent.trim();
+  const installment = document.getElementById('paymentInstallment').value;
+
+  btn.disabled = true;
+  label.innerHTML = '<span class="spinner dark"></span> İşleniyor...';
+
+  setTimeout(()=>{
+    btn.disabled = false;
+    label.textContent = 'Seçili Borçları Öde';
+
+    const now = new Date();
+    const dateStr = now.toLocaleDateString('tr-TR') + ' ' + now.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
+
+    items.forEach(i=>{
+      i.el.classList.add('paid');
+      const cb = i.el.querySelector('.pay-check');
+      cb.checked = false; cb.disabled = true;
+      const badge = i.el.querySelector('.badge');
+      if(badge){ badge.className = 'badge green'; badge.textContent = 'Ödendi'; }
+    });
+    updatePaySummary();
+
+    document.getElementById('rcDate').textContent = dateStr;
+    document.getElementById('rcMethod').textContent = methodLabel;
+    document.getElementById('rcInstallment').textContent = installment;
+    document.getElementById('rcAmount').textContent = formatTRY(total);
+    document.getElementById('receiptCard').classList.add('show');
+
+    const list = document.getElementById('odemelerimList');
+    if(list){
+      items.forEach(i=>{
+        const row = document.createElement('div');
+        row.className = 'list-item';
+        row.innerHTML = '<div><div class="li-t">'+i.name+'</div><div class="li-s">Ödeme tarihi: '+dateStr+'</div></div>'
+          + '<div class="li-r"><div style="font-weight:700;">'+formatTRY(i.amount)+'</div><span class="badge green">Ödendi</span></div>';
+        list.prepend(row);
+      });
+    }
+
+    showToast('Ödeme simülasyonu tamamlandı.');
+  }, 1200);
+}
+
+/* ---------------- BİLDİRİM / E-TEBLİGAT SİMÜLASYONU ---------------- */
+let unread = 1;
+function updateBellBadge(){
+  const badge = document.getElementById('bellBadge');
+  if(!badge) return;
+  if(unread > 0){ badge.style.display = 'flex'; badge.textContent = unread > 9 ? '9+' : unread; }
+  else { badge.style.display = 'none'; }
+}
+updateBellBadge();
+
+const tebligatPool = [
+  'Ödeme Planı Bilgilendirme Bildirimi',
+  'Beyanname Son Gün Hatırlatması',
+  'Elektronik Tebligat Adresi Doğrulama Bildirimi',
+  'Vergi Levhası Güncelleme Bildirimi',
+  'Mükellefiyet Durumu Bilgilendirme Yazısı'
+];
+
+function pushTebligat(){
+  const list = document.getElementById('tebligatList');
+  if(!list) return;
+  const text = tebligatPool[Math.floor(Math.random()*tebligatPool.length)];
+  const now = new Date();
+  const dateStr = now.toLocaleDateString('tr-TR') + ' ' + now.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'}) + ' tarihinde iletildi';
+  const row = document.createElement('div');
+  row.className = 'list-item';
+  row.innerHTML = '<div><div class="li-t">'+text+'</div><div class="li-s">'+dateStr+'</div></div><div class="li-r"><span class="badge blue">Okunmadı</span></div>';
+  list.prepend(row);
+
+  unread++;
+  updateBellBadge();
+  const bellWrap = document.getElementById('bellWrap');
+  if(bellWrap){
+    bellWrap.classList.remove('pulse'); void bellWrap.offsetWidth; bellWrap.classList.add('pulse');
+  }
+  showToast('Yeni bildirim: ' + text);
+}
+
+setInterval(pushTebligat, 40000);
 
 function genDoc(btn, name){
   const span = btn.querySelector('.lbl-txt');
@@ -979,6 +1273,65 @@ function doLogout(){
   document.getElementById('userPass').value = '';
   goScreen('login');
 }
+
+/* ---------------- SPLASH ---------------- */
+setTimeout(()=>{
+  const splash = document.getElementById('splash');
+  if(splash) splash.classList.add('hide');
+}, 1200);
+
+/* ---------------- DARK MODE ---------------- */
+function updateThemeSettingUI(){
+  const el = document.getElementById('themeToggleLabel');
+  if(el) el.textContent = document.body.classList.contains('dark') ? 'Koyu (Dark)' : 'Açık (Light)';
+}
+function toggleDarkMode(){
+  const isDark = document.body.classList.toggle('dark');
+  try{ localStorage.setItem('dvp_theme', isDark ? 'dark' : 'light'); }catch(e){}
+  updateThemeSettingUI();
+}
+(function initTheme(){
+  try{
+    if(localStorage.getItem('dvp_theme') === 'dark') document.body.classList.add('dark');
+  }catch(e){}
+  updateThemeSettingUI();
+})();
+
+/* ---------------- BORÇ EĞİLİM GRAFİĞİ ---------------- */
+function renderDebtChart(){
+  const vals = [1820, 2240, 1510, 2730, 2020, 3410];
+  const max = Math.max(...vals);
+  const w = 240, h = 44, barW = 24;
+  const gap = (w - barW * vals.length) / (vals.length + 1);
+  let x = gap, bars = '';
+  vals.forEach((v,i)=>{
+    const bh = Math.max(4, (v / max) * h);
+    const y = h - bh;
+    const fill = (i === vals.length - 1) ? '#0d3b6e' : '#0e9b9b';
+    bars += '<rect x="'+x+'" y="'+y+'" width="'+barW+'" height="'+bh+'" rx="4" fill="'+fill+'"></rect>';
+    x += barW + gap;
+  });
+  const el = document.getElementById('debtChartSvg');
+  if(el) el.innerHTML = '<svg viewBox="0 0 '+w+' '+h+'" xmlns="http://www.w3.org/2000/svg">'+bars+'</svg>';
+}
+renderDebtChart();
+
+/* ---------------- BİYOMETRİK (DEMO) GİRİŞ ---------------- */
+document.getElementById('biometricBtn').addEventListener('click', function(){
+  const btn = this;
+  const label = document.getElementById('biometricBtnLabel');
+  const original = label.textContent;
+  btn.disabled = true;
+  label.innerHTML = '<span class="spinner dark"></span> Doğrulanıyor...';
+  setTimeout(()=>{
+    label.innerHTML = ICONS.check + ' Doğrulandı';
+    setTimeout(()=>{
+      btn.disabled = false;
+      label.textContent = original;
+      goScreen('home');
+    }, 350);
+  }, 1000);
+});
 </script>
 </body>
 </html>
