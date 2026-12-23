@@ -308,6 +308,32 @@
   }
   .doc-btn:active{background:#eef4fb;}
 
+  /* ---------- E-TEBLIGAT DETAY (RESMİ YAZI) ---------- */
+  .list-item.clickable{cursor:pointer;transition:transform .12s,box-shadow .12s;}
+  .list-item.clickable:active{transform:scale(.98);box-shadow:0 1px 2px rgba(0,0,0,.08);}
+  .doc-card{
+    background:var(--card);border-radius:14px;padding:22px 18px;box-shadow:0 1px 4px rgba(0,0,0,.06);
+    animation:docIn .4s cubic-bezier(.2,.9,.3,1.1);
+  }
+  @keyframes docIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+  .doc-title{text-align:center;font-size:16.5px;font-weight:700;margin-bottom:18px;line-height:1.4;}
+  .doc-meta{margin-bottom:18px;}
+  .doc-meta .info-line{font-size:13px;padding:7px 0;}
+  .doc-section{margin-bottom:16px;}
+  .doc-section-title{font-size:13.5px;font-weight:700;margin-bottom:8px;}
+  .doc-list{list-style:none;padding-left:2px;margin-bottom:4px;}
+  .doc-list li{position:relative;padding-left:16px;font-size:13px;line-height:1.7;color:var(--text);}
+  .doc-list li::before{content:'•';position:absolute;left:0;color:var(--teal);font-weight:700;}
+  .doc-body{font-size:13px;line-height:1.75;color:var(--text);}
+  .doc-body p{margin-bottom:13px;}
+  .doc-body p:last-child{margin-bottom:0;}
+  .doc-footer{margin-top:16px;font-size:13px;font-weight:600;}
+  .doc-status{
+    display:flex;align-items:center;gap:7px;justify-content:center;font-size:12px;color:#1a9a53;
+    margin-top:14px;opacity:0;height:0;overflow:hidden;transition:opacity .25s,height .25s;
+  }
+  .doc-status.show{opacity:1;height:20px;}
+
   /* ---------- BORÇ ÖDEME: SEÇİLEBİLİR LİSTE ---------- */
   .pay-item{
     background:var(--card);border-radius:12px;padding:13px 14px;margin-bottom:10px;
@@ -382,6 +408,9 @@
     display:flex;align-items:center;gap:8px;max-width:88%;text-align:left;
   }
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+  .toast.clickable{pointer-events:auto;cursor:pointer;}
+  .toast.clickable:active{transform:translateX(-50%) translateY(0) scale(.97);}
+  .toast .goarrow{opacity:.75;flex-shrink:0;font-size:17px;font-weight:700;line-height:1;}
 
   /* ---------- SCREEN LOADING OVERLAY ---------- */
   .screen-loader{
@@ -462,8 +491,6 @@
       </label>
 
       <button class="btn-primary" id="loginBtn"><span id="loginBtnLabel">Giriş Yap</span></button>
-
-      <button class="btn-secondary" id="biometricBtn" type="button"><span data-ic="fingerprint"></span><span id="biometricBtnLabel">Face ID / Touch ID ile Giriş (Demo)</span></button>
 
       <div class="signup">Hesabın yok mu? <a onclick="goScreen('kayit')">Kayıt Ol</a></div>
       <div class="fineprint">Dijital Vergi Portalı bağımsız, kurgusal bir arayüz örneğidir;<br>herhangi bir resmi kurumla bağlantısı yoktur.</div>
@@ -750,15 +777,15 @@
     </div>
     <div class="content" id="content-tebligat">
       <div id="tebligatList">
-        <div class="list-item">
+        <div class="list-item clickable" onclick="openTebligatDetay(this)">
           <div><div class="li-t">Vergi/Ceza İhbarnamesi</div><div class="li-s">15.12.2026 tarihinde iletildi</div></div>
           <div class="li-r"><span class="badge blue">Okunmadı</span></div>
         </div>
-        <div class="list-item">
+        <div class="list-item clickable" onclick="openTebligatDetay(this)">
           <div><div class="li-t">Ödeme Hatırlatma Bildirimi</div><div class="li-s">02.12.2026 tarihinde iletildi</div></div>
           <div class="li-r"><span class="badge green">Okundu</span></div>
         </div>
-        <div class="list-item">
+        <div class="list-item clickable" onclick="openTebligatDetay(this)">
           <div><div class="li-t">Beyanname Onay Bildirimi</div><div class="li-s">18.11.2026 tarihinde iletildi</div></div>
           <div class="li-r"><span class="badge green">Okundu</span></div>
         </div>
@@ -769,6 +796,39 @@
       <div class="nitem" onclick="goScreen('hizmetler')"><span class="ic" data-ic="grid"></span>Hizmetler</div>
     </div>
     <div class="screen-loader" id="loader-tebligat"><div class="spinner dark"></div></div>
+  </div>
+
+  <!-- ============ E-TEBLIGAT DETAY ============ -->
+  <div class="screen" id="screen-tebligat-detay">
+    <div class="topbar back-row">
+      <button class="back-btn" onclick="goScreen('tebligat')" data-ic="back"></button>
+      <h2>e-Tebligat</h2>
+    </div>
+    <div class="content" id="content-tebligat-detay">
+      <div class="doc-card">
+        <h3 class="doc-title" id="tdTitle">—</h3>
+        <div class="doc-meta">
+          <div class="info-line"><span class="k">Belge No</span><span class="v" id="tdBelgeNo">—</span></div>
+          <div class="info-line"><span class="k">Tebligat Tarihi</span><span class="v" id="tdTarih">—</span></div>
+          <div class="info-line"><span class="k">Konu</span><span class="v" id="tdKonu">—</span></div>
+        </div>
+        <div class="doc-section">
+          <div class="doc-section-title">Mükellefin Bilgileri</div>
+          <ul class="doc-list">
+            <li>Vergi Kimlik Numarası: <b>1594786320</b></li>
+            <li>Unvan: <b>YANMUHASEBE BİLGİ İŞLETİM ŞİRKETİ SANAYİ VE ANONİM ŞİRKETİ</b></li>
+          </ul>
+        </div>
+        <div class="doc-body" id="tdBody"></div>
+        <div class="doc-footer">Saygılarımızla,</div>
+      </div>
+
+      <button class="btn-primary" id="tebligatOnayBtn" style="margin-top:16px;" onclick="onayTebligat(this)">
+        <span id="tebligatOnayLabel">OKUDUM ONAYLIYORUM</span>
+      </button>
+      <div class="doc-status" id="tebligatOnayStatus"></div>
+    </div>
+    <div class="screen-loader" id="loader-tebligat-detay"><div class="spinner dark"></div></div>
   </div>
 
   <!-- ============ ÖDEMELERIM VE ALINDILARIM ============ -->
@@ -1038,12 +1098,15 @@ function goScreen(id){
   }, 340);
 }
 
-function showToast(msg){
+function showToast(msg, onClick){
   const t = document.getElementById('toast');
-  t.textContent = msg;
+  t.innerHTML = '<span class="toast-txt"></span>' + (onClick ? '<span class="goarrow">›</span>' : '');
+  t.querySelector('.toast-txt').textContent = msg;
   t.classList.add('show');
+  t.classList.toggle('clickable', !!onClick);
+  t.onclick = onClick ? function(){ t.classList.remove('show'); onClick(); } : null;
   clearTimeout(window.__toastTimer);
-  window.__toastTimer = setTimeout(()=>t.classList.remove('show'), 2400);
+  window.__toastTimer = setTimeout(()=>t.classList.remove('show'), onClick ? 3500 : 2400);
 }
 
 document.getElementById('loginBtn').addEventListener('click', function(){
@@ -1238,7 +1301,8 @@ function pushTebligat(){
   const now = new Date();
   const dateStr = now.toLocaleDateString('tr-TR') + ' ' + now.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'}) + ' tarihinde iletildi';
   const row = document.createElement('div');
-  row.className = 'list-item';
+  row.className = 'list-item clickable';
+  row.setAttribute('onclick','openTebligatDetay(this)');
   row.innerHTML = '<div><div class="li-t">'+text+'</div><div class="li-s">'+dateStr+'</div></div><div class="li-r"><span class="badge blue">Okunmadı</span></div>';
   list.prepend(row);
 
@@ -1248,10 +1312,108 @@ function pushTebligat(){
   if(bellWrap){
     bellWrap.classList.remove('pulse'); void bellWrap.offsetWidth; bellWrap.classList.add('pulse');
   }
-  showToast('Yeni bildirim: ' + text);
+  showToast('Yeni bildirim: ' + text, function(){ openTebligatDetay(row); });
 }
 
 setInterval(pushTebligat, 40000);
+
+/* ---------------- E-TEBLIGAT DETAY OLUŞTURMA ---------------- */
+const tebligatTemplates = {
+  'Vergi/Ceza İhbarnamesi': {
+    kod:'VD', konu:'Vergi/Ceza İhbarnamesi Bildirimi',
+    body:[
+      'Başkanlığımız kayıtlarında yapılan inceleme ve değerlendirmeler neticesinde, mükellefiyetinize ilişkin vergi/ceza ihbarnamesinin elektronik ortamda tarafınıza tebliğ edilmesi uygun görülmüştür.',
+      'Söz konusu ihbarname kapsamında belirtilen hususların incelenmesi, varsa açıklama ve itirazlarınızın yasal süresi içerisinde ilgili Vergi Dairesi Müdürlüğüne iletilmesi gerekmektedir.',
+      'Açıklama: İlgili vergi dönemine ait yükümlülükleriniz kapsamında düzenlenen ihbarnameye ve eklerine elektronik tebligat sistemi üzerinden erişebilirsiniz.',
+      '213 sayılı Vergi Usul Kanunu hükümleri çerçevesinde yasal haklarınız ve başvuru süreleriniz saklıdır.',
+      'Önemli Bilgilendirme: Elektronik tebligatın tebliğ tarihi ve hukuki sonuçları, ilgili mevzuat hükümlerine göre belirlenir.'
+    ]
+  },
+  'Ödeme Hatırlatma Bildirimi': {
+    kod:'OH', konu:'Vadesi Yaklaşan Borç Hatırlatma Bildirimi',
+    body:[
+      'Mükellefiyetinize kayıtlı vergi borçlarınızdan bir kısmının son ödeme tarihinin yaklaştığı tespit edilmiştir.',
+      'Gecikme zammı ve faiz uygulamasına maruz kalmamanız için ilgili tutarların son ödeme tarihinden önce "Borç Ödeme" bölümü üzerinden tahsil edilmesi önerilir.',
+      'Açıklama: Güncel borç detaylarınıza ve ödeme planına uygulama ana ekranındaki borç özetinden ulaşabilirsiniz.',
+      'Bu bildirim bilgilendirme amaçlı olup herhangi bir ödeme yükümlülüğü doğurmaz; mevcut yükümlülükleriniz ilgili mevzuat hükümlerine tabidir.'
+    ]
+  },
+  'Beyanname Onay Bildirimi': {
+    kod:'BO', konu:'Beyanname Alındı ve Onay Bildirimi',
+    body:[
+      'Elektronik ortamda tarafınızca gönderilen beyannameniz sistemimize başarıyla ulaşmış ve ön kontrolden geçirilmiştir.',
+      'Beyannameniz üzerinde herhangi bir hata veya eksiklik tespit edilmemiş olup işlemleriniz tamamlanmıştır.',
+      'Açıklama: Onaylanan beyannamenizin bir örneğine ve tahakkuk fişine "Ödemelerim ve Alındılarım" bölümünden erişebilirsiniz.',
+      'Beyannameye ilişkin olası inceleme ve değerlendirme hakları saklıdır.'
+    ]
+  }
+};
+function genericTebligatTemplate(title){
+  return {
+    kod:'BL', konu:title,
+    body:[
+      'Mükellefiyetinizle ilgili olarak düzenlenen bu bildirimin elektronik ortamda tarafınıza tebliğ edilmesi uygun görülmüştür.',
+      'Açıklama: Bildirime konu işlem ve açıklamalara ilişkin ayrıntılı bilgiye "e-Tebligat" bölümünden ve ilgili Vergi Dairesi Müdürlüğünden ulaşabilirsiniz.',
+      '213 sayılı Vergi Usul Kanunu hükümleri çerçevesinde yasal haklarınız ve başvuru süreleriniz saklıdır.',
+      'Önemli Bilgilendirme: Elektronik tebligatın tebliğ tarihi ve hukuki sonuçları, ilgili mevzuat hükümlerine göre belirlenir.'
+    ]
+  };
+}
+
+let activeTebligatItem = null;
+
+function openTebligatDetay(el){
+  const title = el.querySelector('.li-t').textContent;
+  const sTxt = el.querySelector('.li-s').textContent;
+  const dateMatch = sTxt.match(/(\d{2}\.\d{2}\.\d{4})/);
+  const tarih = dateMatch ? dateMatch[1] : new Date().toLocaleDateString('tr-TR');
+
+  const tpl = tebligatTemplates[title] || genericTebligatTemplate(title);
+
+  if(!el.dataset.belgeNo){
+    const rnd = Math.floor(100 + Math.random()*900);
+    const yil = tarih.split('.')[2] || '2026';
+    el.dataset.belgeNo = yil + '/' + tpl.kod + '-1594786320-' + rnd;
+  }
+
+  activeTebligatItem = el;
+
+  document.getElementById('tdTitle').textContent = title;
+  document.getElementById('tdBelgeNo').textContent = el.dataset.belgeNo;
+  document.getElementById('tdTarih').textContent = tarih;
+  document.getElementById('tdKonu').textContent = tpl.konu;
+  document.getElementById('tdBody').innerHTML = tpl.body.map(function(p){ return '<p>'+p+'</p>'; }).join('');
+
+  const badge = el.querySelector('.badge');
+  if(badge && badge.classList.contains('blue')){
+    badge.classList.remove('blue'); badge.classList.add('green'); badge.textContent = 'Okundu';
+    if(unread > 0){ unread--; updateBellBadge(); }
+  }
+
+  const btn = document.getElementById('tebligatOnayBtn');
+  const status = document.getElementById('tebligatOnayStatus');
+  btn.disabled = false;
+  btn.style.display = '';
+  document.getElementById('tebligatOnayLabel').textContent = 'OKUDUM ONAYLIYORUM';
+  status.classList.remove('show');
+  status.innerHTML = '';
+
+  goScreen('tebligat-detay');
+}
+
+function onayTebligat(btn){
+  const label = document.getElementById('tebligatOnayLabel');
+  const status = document.getElementById('tebligatOnayStatus');
+  btn.disabled = true;
+  label.innerHTML = '<span class="spinner"></span> Onaylanıyor...';
+  setTimeout(function(){
+    btn.style.display = 'none';
+    status.innerHTML = ICONS.check + ' <span>Tebligat okundu olarak onaylanmıştır.</span>';
+    status.classList.add('show');
+    showToast('Tebligat onaylandı.');
+    setTimeout(function(){ goScreen('tebligat'); }, 900);
+  }, 900);
+}
 
 function genDoc(btn, name){
   const span = btn.querySelector('.lbl-txt');
@@ -1315,23 +1477,6 @@ function renderDebtChart(){
   if(el) el.innerHTML = '<svg viewBox="0 0 '+w+' '+h+'" xmlns="http://www.w3.org/2000/svg">'+bars+'</svg>';
 }
 renderDebtChart();
-
-/* ---------------- BİYOMETRİK (DEMO) GİRİŞ ---------------- */
-document.getElementById('biometricBtn').addEventListener('click', function(){
-  const btn = this;
-  const label = document.getElementById('biometricBtnLabel');
-  const original = label.textContent;
-  btn.disabled = true;
-  label.innerHTML = '<span class="spinner dark"></span> Doğrulanıyor...';
-  setTimeout(()=>{
-    label.innerHTML = ICONS.check + ' Doğrulandı';
-    setTimeout(()=>{
-      btn.disabled = false;
-      label.textContent = original;
-      goScreen('home');
-    }, 350);
-  }, 1000);
-});
 </script>
 </body>
 </html>
